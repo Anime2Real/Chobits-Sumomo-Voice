@@ -11,7 +11,7 @@
 	</p>
 </div>
 
-> ⚠️ **状态（2026-11-30）**：V0 处于**实验性试点**。正式数据集仍为空，仓库**不包含音频、人工标注或已发布 metadata**。本地试点冻结包有 41 条候选 / 113.46 秒，其中 32 条直接确认说话人、5 条确认日文文本，严格可训练片段为 0；实验音频与构建产物均不入库。详见 [`docs/pilot-status.md`](docs/pilot-status.md)。所有统计以正式 `metadata.csv` 实测为准，不写估算。
+> ⚠️ **状态（2026-11-30）**：V0 处于**实验性试点**。正式数据集仍为空，仓库**不包含音频、人工标注或已发布 metadata**。本地试点池已有 **7 条 / 15.36 秒 formal clip-level candidates**（quality A 1 条、B 6 条），但尚未形成可发布的完整数据集；实验音频与构建产物均不入库。详见 [`docs/pilot-status.md`](docs/pilot-status.md)。所有统计以正式 `metadata.csv` 实测为准，不写估算。
 
 > 💖 如果这个项目对你有帮助，欢迎在 [GitHub](https://github.com/Anime2Real/Chobits-Sumomo-Voice) 点个 Star。
 
@@ -152,5 +152,6 @@ V0 的详细步骤见 [`docs/extraction.md`](docs/extraction.md)、[`docs/annota
 
 | 日期 | 版本 | 内容 |
 |---|---|---|
+| 2026-11-30 | v0.3 | 记录 7 条 formal clip-level candidates；完整正式数据集仍为空，音频和构建产物不入库 |
 | 2026-11-30 | v0.2 | 记录 V0 实验试点与冻结口径；正式数据仍为空，音频和构建产物不入库 |
 | 2026-11-26 | v0.1 | 从 Sumomo-AiBJD 拆出；建立 schema、切分/构建/校验流水线、数据集卡模板与条款 |
