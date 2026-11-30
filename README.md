@@ -11,7 +11,7 @@
 	</p>
 </div>
 
-> ⚠️ **状态（2026-11-26）**：V0 尚未开始。仓库**没有音频、没有标注、没有训练好的数据**；目前提供的是可执行的 schema、切分/构建/校验流水线和数据集卡模板。所有统计以 `metadata.csv` 实测为准，不写估算。
+> ⚠️ **状态（2026-11-30）**：V0 处于**实验性试点**。正式数据集仍为空，仓库**不包含音频、人工标注或已发布 metadata**。本地试点冻结包有 41 条候选 / 113.46 秒，其中 32 条直接确认说话人、5 条确认日文文本，严格可训练片段为 0；实验音频与构建产物均不入库。详见 [`docs/pilot-status.md`](docs/pilot-status.md)。所有统计以正式 `metadata.csv` 实测为准，不写估算。
 
 > 💖 如果这个项目对你有帮助，欢迎在 [GitHub](https://github.com/Anime2Real/Chobits-Sumomo-Voice) 点个 Star。
 
@@ -124,7 +124,7 @@ python3 tools/validate.py
 | V1 训练 | 在 [Sumomo-TTS](https://github.com/Anime2Real/Chobits-Sumomo-TTS) 做微调/评测 | 试听可用；WER/CER、相似度、MOS 有记录 |
 | V2 接入 | 推理服务 → `sumomo_host` → 底座扬声器 | 端到端延迟/音质纳入整机验收 |
 
-V0 的详细步骤见 [`docs/extraction.md`](docs/extraction.md)、[`docs/annotation.md`](docs/annotation.md)、[`docs/quality.md`](docs/quality.md)。
+V0 的详细步骤见 [`docs/extraction.md`](docs/extraction.md)、[`docs/annotation.md`](docs/annotation.md)、[`docs/quality.md`](docs/quality.md)。当前实验试点的实测口径、限制和未完成项见 [`docs/pilot-status.md`](docs/pilot-status.md)。
 
 ## ⚖️ 许可与权利
 
@@ -152,4 +152,5 @@ V0 的详细步骤见 [`docs/extraction.md`](docs/extraction.md)、[`docs/annota
 
 | 日期 | 版本 | 内容 |
 |---|---|---|
+| 2026-11-30 | v0.2 | 记录 V0 实验试点与冻结口径；正式数据仍为空，音频和构建产物不入库 |
 | 2026-11-26 | v0.1 | 从 Sumomo-AiBJD 拆出；建立 schema、切分/构建/校验流水线、数据集卡模板与条款 |

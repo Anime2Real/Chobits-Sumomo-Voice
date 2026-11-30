@@ -1,8 +1,8 @@
 # Dataset — Sumomo 语音数据集
 
-- 版本：v0.1
-- 日期：2026-11-26
-- 状态：**仅 schema；没有音频、标注或已构建数据**
+- 版本：v0.2
+- 日期：2026-11-30
+- 状态：**正式数据集仍为 schema；本地实验试点已完成，但音频、标签和构建产物均不入库**
 - 上级文档：[README](../README.md) · [VOICE-TERMS.md](../VOICE-TERMS.md) · [metadata schema](../pipeline/metadata_schema.py)
 
 ---
@@ -101,8 +101,11 @@ dataset/
 | transcripts.csv | 仅表头 |
 | DATASET-CARD.md | 模板（0 段） |
 
+本地实验试点（41 条候选 / 113.46 秒）不属于本正式数据集，也不随仓库分发；实测口径和限制见 [`../docs/pilot-status.md`](../docs/pilot-status.md)。
+
 ## 9. 变更记录
 
 | 日期 | 版本 | 内容 |
 |---|---|---|
+| 2026-11-30 | v0.2 | 记录实验试点状态；正式数据集仍为空，音频与构建产物不入库 |
 | 2026-11-26 | v0.1 | 从 Sumomo-AiBJD 拆出；建立目录、schema、切分与质检规则 |

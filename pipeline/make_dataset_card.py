@@ -83,7 +83,7 @@ def build_card(dataset_dir: Path = DATASET_DIR) -> str:
         raise FileNotFoundError(metadata_path)
     rows = read_metadata(str(metadata_path))
     if not rows:
-        status = "空数据集（仅 schema；尚未开始 V0）"
+        status = "正式数据集为空；V0 仅在本地进行实验性试点，音频与标注不入库"
     else:
         status = "已构建（音频是否随仓库分发见下表）"
     durations = [row["duration_ms"] / 1000.0 for row in rows]

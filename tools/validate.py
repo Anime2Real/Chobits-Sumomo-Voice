@@ -84,7 +84,7 @@ def load_transcripts(path: Path):
 def check_metadata(rep, rows):
     rep.ok(f"读取 {len(rows)} 行")
     if not rows:
-        rep.warn("metadata.csv 为空（仅 schema，尚未开始 V0）")
+        rep.warn("metadata.csv 为空（仅 schema；V0 实验试点不在仓库内）")
         return True
     dup = [k for k, v in Counter(r["clip_id"] for r in rows).items() if v > 1]
     if dup:
