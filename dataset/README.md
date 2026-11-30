@@ -1,8 +1,8 @@
 # Dataset — Sumomo 语音数据集
 
-- 版本：v0.3
+- 版本：v0.6
 - 日期：2026-11-30
-- 状态：**正式数据集仍为 schema；本地已有 7 条 formal clip-level candidates，但音频、标签和构建产物均不入库**
+- 状态：**正式数据集仍为 schema；本地已有 16 条 formal clip-level candidates（含 9 条去伴奏），但音频、标签和构建产物均不入库**
 - 上级文档：[README](../README.md) · [VOICE-TERMS.md](../VOICE-TERMS.md) · [metadata schema](../pipeline/metadata_schema.py)
 
 ---
@@ -101,14 +101,15 @@ dataset/
 | transcripts.csv | 仅表头 |
 | DATASET-CARD.md | 模板（0 段） |
 
-本地实验试点（41 条候选 / 113.46 秒，其中 7 条 / 15.36 秒通过完整 clip 级检查）不属于本正式数据集，也不随仓库分发；实测口径和限制见 [`../docs/pilot-status.md`](../docs/pilot-status.md)。
+本地实验试点（41 条候选 / 113.46 秒，其中 16 条 / 41.03 秒通过完整 clip 级检查，9 条已去伴奏）不属于本正式数据集，也不随仓库分发；实测口径和限制见 [`../docs/pilot-status.md`](../docs/pilot-status.md)。
 
-7 条预览已发布为公开 Hugging Face 数据集；入口和校验记录见 [`../docs/hugging-face.md`](../docs/hugging-face.md)。
+16 条预览已发布为公开 Hugging Face 数据集；入口和校验记录见 [`../docs/hugging-face.md`](../docs/hugging-face.md)。
 
 ## 9. 变更记录
 
 | 日期 | 版本 | 内容 |
 |---|---|---|
+| 2026-11-30 | v0.6 | HF 预览扩展到 16 条；9 条去伴奏训练版完成人工 A/B |
 | 2026-11-30 | v0.5 | HF 预览切换为公开；正式数据集仍为空 |
 | 2026-11-30 | v0.4 | 记录私有 HF 预览入口；正式数据集仍为空 |
 | 2026-11-30 | v0.3 | 记录 7 条 formal clip-level candidates；正式数据集仍为空，音频与构建产物不入库 |
