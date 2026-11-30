@@ -3,7 +3,9 @@
 	<p><b>すもも～</b> 丝茉茉的非商用语音数据集</p>
 	<p>《人形电脑天使心》(Chobits) 中 <b>すもも / 丝茉茉 (Sumomo)</b> 角色的语音提取、切分、转写、质检与数据集卡。</p>
 	<p>
+		<a href="https://madewithlove.org.in"><img alt="Made with Love" src="https://img.shields.io/badge/Made%20with-Love-ff69b4.svg"></a>
 		<a href="https://github.com/Anime2Real/Chobits-Sumomo-Voice"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Chobits--Sumomo--Voice-181717?logo=github"></a>
+		<a href="https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice"><img alt="Hugging Face Dataset" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Chobits--Sumomo--Voice-yellow"></a>
 		<a href="LICENSE"><img alt="License: CC BY-NC-SA 4.0" src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg"></a>
 		<a href="LICENSE-CODE"><img alt="Code: PolyForm NC 1.0.0" src="https://img.shields.io/badge/Code-PolyForm%20NC%201.0.0-orange.svg"></a>
 		<img alt="Language: Japanese" src="https://img.shields.io/badge/Language-Japanese-green.svg">
@@ -11,77 +13,105 @@
 	</p>
 </div>
 
-> ⚠️ **状态（2026-11-30）**：V0 处于**实验性试点**。正式数据集仍为空，仓库**不包含音频、人工标注或已发布 metadata**。本地试点池已有 **16 条 / 41.03 秒 formal clip-level candidates**（quality A 1 条、B 15 条；其中 9 条已去伴奏），但尚未形成可发布的完整数据集；实验音频与构建产物均不入库。详见 [`docs/pilot-status.md`](docs/pilot-status.md)。所有统计以正式 `metadata.csv` 实测为准，不写估算。
+> 💖 如果这个项目对你有帮助，欢迎在 [GitHub](https://github.com/Anime2Real/Chobits-Sumomo-Voice) 点个 Star、在 [Hugging Face](https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice) 点个 Like。
 
-> 🤗 **Hugging Face 预览（公开）**：16 条 / 41.03 秒已发布到 [Chobits-Sumomo-Voice](https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice)。详见 [`docs/hugging-face.md`](docs/hugging-face.md)。
+> ⚠️ **注意**：原始动画音频的权利归其权利方所有。本数据集仅供学习、研究和非商用同人演示使用，禁止商业使用、冒充声优或宣称获得官方授权。
 
-> 💖 如果这个项目对你有帮助，欢迎在 [GitHub](https://github.com/Anime2Real/Chobits-Sumomo-Voice) 点个 Star。
+> 🧪 **状态（2026-11-30）**：公开 **v0.2-preview**，共 **16 条 / 41.03 秒**，其中 9 条为 Demucs 去伴奏训练版。它是 clip-level 预览，不是完整数据集；仓库不包含音频，正式 `dataset/` 仍为空。详见 [`docs/hugging-face.md`](docs/hugging-face.md)。
 
-## 🎯 这是什么
+《人形电脑天使心》(Chobits) 中 **丝茉茉 (Sumomo / すもも)** 角色的语音数据集，可用于日语 TTS、语音克隆和小规模评测。
 
-本仓库把《Chobits》TV 动画中 **Sumomo** 的角色语音整理成可复核、可训练、可评测的非商用数据集，供 [Chobits-Sumomo-TTS](https://github.com/Anime2Real/Chobits-Sumomo-TTS) 微调 TTS，最终接入 [Chobits-Sumomo-AiBJD](https://github.com/Anime2Real/Chobits-Sumomo-AiBJD) 的桌面摆件。
+本预览从《Chobits》TV 动画第 1、4、9 话及第 8.5 话特典中提取 Sumomo 语音，经过人声分离、日语转写、双 ASR 交叉校验、两轮人工校对、说话人筛选、边界重切和音频抽听。
 
-**边界**：
+## 📊 数据统计
 
-- 只提取 Sumomo 的角色语音；不保存完整剧集、配乐、其他角色语音或完整字幕。
-- 只用于非商用研究、个人学习与同人演示；禁止商用、冒充声优、宣称授权。
-- 数据/标注/文档用 CC BY-NC-SA 4.0；流水线代码用 PolyForm Noncommercial 1.0.0。
-- 本仓库是 **source-available + 严格非商用**，不是 OSI 开源。
+| 项目 | 数值 |
+| --- | --- |
+| 片段数量 | 16 条（公开预览） |
+| 总时长 | 约 41.03 秒 |
+| 原始混音片段 | 7 条 / 15.36 秒 |
+| Demucs 去伴奏片段 | 9 条 / 25.67 秒 |
+| 质量分布 | A 1 条 / B 15 条 |
+| 采样率 | 16 kHz mono PCM16；另附 32 kHz 版本 |
+| 语言 | 日语音频与转写；中文翻译 |
+| 覆盖范围 | 4 个来源集（e01、e04、e08_5、e09） |
+| 切分 | 无 train/val/test；当前为预览 |
+| 正式数据集 | 0 条 |
 
-## 🗂 仓库结构
+> 现有 7 条原始混音片段中，6 条仍可听到背景声，quality 为 B；9 条去伴奏片段使用 Demucs 人声轨。两类都可在 metadata 的 `audio_variant` 中区分。
+
+## 🗂 数据集结构
+
+Hugging Face 仓库的结构：
 
 ```text
 Chobits-Sumomo-Voice/
-├── README.md                  # 本文件：数据集说明与流程
-├── LICENSE                    # 数据/文档：CC BY-NC-SA 4.0
-├── LICENSE-CODE               # 代码：PolyForm Noncommercial 1.0.0
-├── VOICE-TERMS.md             # 语音数据使用条款（权威）
-├── COMMERCIAL.md              # 商业授权入口
-├── ASSETS.md                  # 第三方素材与角色权利
+├── README.md                # 数据集卡
+├── LICENSE                  # 数据/文档：CC BY-NC-SA 4.0
+├── VOICE-TERMS.md           # 语音数据使用条款（权威）
 ├── NOTICE
-├── dataset/
-│   ├── README.md              # 数据集结构、字段、音频规范
-│   ├── metadata.csv           # 完整元数据（当前仅表头）
-│   ├── metadata_tts.csv       # `file|text`，由 build_dataset.py 生成
-│   ├── transcripts.csv        # 全集台词索引（可选，当前仅表头）
-│   ├── splits/{train,val,test}.csv
-│   ├── audio/                 # WAV，默认不入库
-│   └── DATASET-CARD.md        # 由 make_dataset_card.py 生成
-├── pipeline/
-│   ├── metadata_schema.py     # 字段与校验（唯一事实源）
-│   ├── common.py              # WAV 切片、ffmpeg、按集切分
-│   ├── extract_audio.py       # 视频 -> 16 kHz WAV
-│   ├── cut_clips.py           # 候选表 -> 片段 WAV
-│   ├── build_dataset.py       # 候选表 -> metadata / TTS / splits
-│   ├── make_dataset_card.py   # metadata -> DATASET-CARD.md
-│   └── README.md
-├── annotations/               # 人工标注资产（示例、规则；不含原片）
-├── tools/validate.py          # 数据集一致性校验
-├── tests/                     # 纯标准库 unittest
-└── docs/                      # 抽取、标注、质检、许可
+├── metadata.csv             # 完整元信息：片段、集数、起止、文本、质量
+├── metadata.jsonl           # 同上，含音频哈希，便于 datasets 使用
+├── audio/                   # 默认音频：16 kHz mono PCM16
+│   ├── id0016.wav
+│   └── ...
+└── audio_32k/               # 训练实验用：32 kHz mono PCM16
+    ├── id0016.wav
+    └── ...
 ```
 
-## 📋 metadata 字段
+> 📦 音频文件不随 GitHub 仓库分发。请从 [Hugging Face 数据集页](https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice) 下载。
 
-| 字段 | 类型 | 必填 | 说明 |
-|---|---|---|---|
-| `clip_id` | string | 是 | `sumomo_e04_00667.42s`（集数 + 起始秒） |
-| `episode` | string | 是 | `e01` … `e26`，与 `clip_id` 一致 |
-| `start_ms` / `end_ms` | int | 是 | 相对该集音轨的起止毫秒 |
-| `duration_ms` | int | 是 | 必须等于 `end_ms - start_ms` |
-| `transcript` | string | 是 | 日文听写 |
-| `transcript_zh` / `transcript_en` | string | 否 | 可选翻译 |
-| `language` | string | 是 | `ja` / `zh` / `en` |
-| `emotion` | string | 是 | `genki` / `happy` / `surprised` / `confused` / `calm` / `sad` / `angry` / `neutral` / `other` |
-| `quality` | string | 是 | `A` / `B` / `C`（C 不进训练） |
-| `overlap` | bool | 是 | 是否有音乐/其他角色重叠 |
-| `speaker` | string | 是 | 固定 `sumomo` |
-| `source` | string | 是 | 如 `tv-e04` |
-| `notes` | string | 否 | 异常、口癖、气声等 |
+- **标注格式**：`metadata.csv` 同时包含 `file_name`、`transcript_ja`、`translation_zh`、`speaker`、`duration_s`、`quality`、`background_removed` 和 `audio_variant`。
+- **命名规则**：`entry_id` 保留原集数和切分来源；音频文件名与 entry_id 一一对应，便于回溯。
+- **训练选择**：需要无背景乐版本时筛选 `audio_variant=demucs_cleaned`；需要原始混音时筛选 `audio_variant=original_mix`。
 
-完整规则见 [`pipeline/metadata_schema.py`](pipeline/metadata_schema.py) 与 [`dataset/README.md`](dataset/README.md)。
+## 💻 使用方法
 
-## 🚀 快速开始
+下载并读取元数据：
+
+```bash
+hf download chenxin199305/Chobits-Sumomo-Voice \
+  --repo-type dataset \
+  --local-dir ./Chobits-Sumomo-Voice
+```
+
+```python
+import csv
+import soundfile as sf
+
+root = "./Chobits-Sumomo-Voice"
+rows = list(csv.DictReader(open(f"{root}/metadata.csv", encoding="utf-8")))
+
+for row in rows:
+    if row["audio_variant"] != "demucs_cleaned":
+        continue
+    audio, sr = sf.read(f"{root}/{row['file_name']}")  # 16 kHz mono
+    print(row["transcript_ja"], audio.shape, sr)
+```
+
+也可以直接读取 `metadata.jsonl`，其中包含 16 kHz 和 32 kHz 音频路径及 SHA256。
+
+## ⚙️ 数据处理流程
+
+1. **音轨提取**：从本地合法持有的动画媒体提取音频。
+2. **人声分离**：Demucs (htdemucs) 分离人声与 BGM/音效。
+3. **语音转写**：日语 ASR 生成候选片段和词级时间戳。
+4. **双 ASR 交叉校验**：比较两套模型的转写，筛出需要人工确认的条目。
+5. **说话人筛选**：ECAPA-TDNN 声纹排序 + 人工复听，只保留 Sumomo。
+6. **人工校对**：日语母语者核对文本；中文只用于辅助理解。
+7. **音频处理**：边界重切、能量谷修剪、去伴奏 A/B 抽听。
+8. **导出**：统一采样率、生成 metadata、计算哈希并上传 Hugging Face。
+
+## ✅ 质量说明
+
+- 16 条均为 clip-level 正式候选：说话人已确认、日文文本经人工校对、音频经过抽听。
+- 9 条去伴奏版已完成原始音轨与 Demucs 版的 A/B 确认。
+- `e01_id0104` 原本自动标记为 `cleaned_hold`，用户人工确认 `cleaned_ok`；该覆盖记录保留在 metadata。
+- 6 条原始混音片段仍有背景声；如果训练要求完全无背景乐，只应使用 `audio_variant=demucs_cleaned`。
+- 当前数据量远低于完整数据集的 10–30 分钟目标，只适合管线验证、小规模实验和定性演示。
+
+## 🧪 仓库开发
 
 前置：Python 3.10+；抽轨需要系统 `ffmpeg`（切片与校验只用标准库）。
 
@@ -89,7 +119,7 @@ Chobits-Sumomo-Voice/
 # 1. 抽每集音轨（16 kHz / 16-bit / 单声道）
 python3 pipeline/extract_audio.py --episode e04 --video /path/to/ep04.mkv
 
-# 2. 按候选表切片段（候选表字段见 docs/annotation.md）
+# 2. 按候选表切片段
 python3 pipeline/cut_clips.py --candidates build/candidates_reviewed.csv \
   --episodes-dir build/episodes
 
@@ -101,13 +131,7 @@ python3 tools/validate.py
 python3 pipeline/make_dataset_card.py
 ```
 
-只有表、没有音频时，可用 `--no-audio-check` 跳过音频存在性检查：
-
-```bash
-python3 pipeline/build_dataset.py --candidates build/candidates_reviewed.csv --no-audio-check
-```
-
-## 🧪 测试与校验
+只有表、没有音频时，可以加 `--no-audio-check` 跳过音频存在性检查。
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -115,8 +139,24 @@ python3 tools/validate.py
 ```
 
 - `tests/` 覆盖 schema、构建、切分、校验的失败路径；不依赖 ffmpeg。
-- `tools/validate.py` 检查：字段/数值/重复命名、TTS 表一致性、split 覆盖与同集泄漏、音频格式与时长（存在时）、台词索引互查。
-- CI 可在有音频的机器上运行 `tools/validate.py`；本仓库默认无音频，音频校验会跳过并给出警告。
+- `tools/validate.py` 检查字段、TTS 表一致性、split 覆盖、音频格式与时长（存在时）。
+- 仓库默认无音频，音频校验会跳过并给出警告。
+
+## 🗂 GitHub 仓库结构
+
+```text
+Chobits-Sumomo-Voice/
+├── README.md
+├── LICENSE / LICENSE-CODE
+├── VOICE-TERMS.md / COMMERCIAL.md
+├── ASSETS.md / NOTICE
+├── dataset/                  # 正式数据集结构与规则（当前为空）
+├── pipeline/                 # 抽轨、切片、构建、数据集卡
+├── annotations/              # 人工标注规则与示例
+├── tools/validate.py
+├── tests/
+└── docs/                     # 抽取、标注、质检、许可、试点与 HF 状态
+```
 
 ## 📈 路线 V0–V2
 
@@ -126,7 +166,7 @@ python3 tools/validate.py
 | V1 训练 | 在 [Sumomo-TTS](https://github.com/Anime2Real/Chobits-Sumomo-TTS) 做微调/评测 | 试听可用；WER/CER、相似度、MOS 有记录 |
 | V2 接入 | 推理服务 → `sumomo_host` → 底座扬声器 | 端到端延迟/音质纳入整机验收 |
 
-V0 的详细步骤见 [`docs/extraction.md`](docs/extraction.md)、[`docs/annotation.md`](docs/annotation.md)、[`docs/quality.md`](docs/quality.md)。当前实验试点的实测口径、限制和未完成项见 [`docs/pilot-status.md`](docs/pilot-status.md)。
+V0 的详细步骤见 [`docs/extraction.md`](docs/extraction.md)、[`docs/annotation.md`](docs/annotation.md)、[`docs/quality.md`](docs/quality.md)。当前预览的实测口径见 [`docs/pilot-status.md`](docs/pilot-status.md)，HF 数据和校验记录见 [`docs/hugging-face.md`](docs/hugging-face.md)。
 
 ## ⚖️ 许可与权利
 
@@ -150,10 +190,23 @@ V0 的详细步骤见 [`docs/extraction.md`](docs/extraction.md)、[`docs/annota
 | [Chobits-Chii-Voice](https://github.com/Anime2Real/Chobits-Chii-Voice) | 同组织 Chii 数据集；流程与工具写法参考 |
 | [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) | 同组织 Chii TTS；训练/部署路线参考 |
 
+## 📖 引用
+
+```bibtex
+@misc{chobits-sumomo-voice,
+  author = {Anime2Real},
+  title = {Chobits-Sumomo-Voice: Voice Dataset of Sumomo from Chobits},
+  year = {2026},
+  publisher = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice}}
+}
+```
+
 ## 📝 变更记录
 
 | 日期 | 版本 | 内容 |
 |---|---|---|
+| 2026-11-30 | v0.7 | 按 Chii-Voice 风格重排 README：徽章、统计、结构、用法、流程与引用 |
 | 2026-11-30 | v0.6 | HF 预览扩展到 16 条 / 41.03 秒；9 条去伴奏训练版完成人工 A/B |
 | 2026-11-30 | v0.5 | 将 7 条 Hugging Face 预览切换为公开，并记录匿名访问校验 |
 | 2026-11-30 | v0.4 | 上传 7 条私有 Hugging Face 预览并记录回下载校验；尚未公开发布 |

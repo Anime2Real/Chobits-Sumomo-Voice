@@ -30,7 +30,8 @@
 - 全部 32 个音频 SHA256 与本地正式候选一致。
 - 数据集卡 frontmatter 已被 Hub 解析为 `cc-by-nc-sa-4.0`、`ja`、`text-to-speech`。
 - Hub 显示 `private=false`、`gated=false`；匿名访问数据集页、metadata 和音频均返回 HTTP 200。
-- v0.2 上传 commit：`5830b9005e795e8f54e8c6f3405ef333a3a0de3a`。
+- v0.2 数据上传 commit：`5830b9005e795e8f54e8c6f3405ef333a3a0de3a`。
+- 数据集卡风格优化 commit：`097d4f8e6991f574120939837e8eb668d2f3f78c`。
 
 ## 3. 发布边界
 
