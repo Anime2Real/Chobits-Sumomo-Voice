@@ -13,7 +13,7 @@
 
 > ⚠️ **状态（2026-11-30）**：V0 处于**实验性试点**。正式数据集仍为空，仓库**不包含音频、人工标注或已发布 metadata**。本地试点池已有 **7 条 / 15.36 秒 formal clip-level candidates**（quality A 1 条、B 6 条），但尚未形成可发布的完整数据集；实验音频与构建产物均不入库。详见 [`docs/pilot-status.md`](docs/pilot-status.md)。所有统计以正式 `metadata.csv` 实测为准，不写估算。
 
-> 🤗 **Hugging Face 预览（私有）**：7 条 / 15.36 秒已上传到 [Chobits-Sumomo-Voice](https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice)，需要访问权限，尚未公开发布。详见 [`docs/hugging-face.md`](docs/hugging-face.md)。
+> 🤗 **Hugging Face 预览（公开）**：7 条 / 15.36 秒已发布到 [Chobits-Sumomo-Voice](https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice)。详见 [`docs/hugging-face.md`](docs/hugging-face.md)。
 
 > 💖 如果这个项目对你有帮助，欢迎在 [GitHub](https://github.com/Anime2Real/Chobits-Sumomo-Voice) 点个 Star。
 
@@ -154,6 +154,7 @@ V0 的详细步骤见 [`docs/extraction.md`](docs/extraction.md)、[`docs/annota
 
 | 日期 | 版本 | 内容 |
 |---|---|---|
+| 2026-11-30 | v0.5 | 将 7 条 Hugging Face 预览切换为公开，并记录匿名访问校验 |
 | 2026-11-30 | v0.4 | 上传 7 条私有 Hugging Face 预览并记录回下载校验；尚未公开发布 |
 | 2026-11-30 | v0.3 | 记录 7 条 formal clip-level candidates；完整正式数据集仍为空，音频和构建产物不入库 |
 | 2026-11-30 | v0.2 | 记录 V0 实验试点与冻结口径；正式数据仍为空，音频和构建产物不入库 |
