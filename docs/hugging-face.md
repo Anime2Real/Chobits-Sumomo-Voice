@@ -34,6 +34,7 @@
 - 数据集卡 frontmatter 已被 Hub 解析为 `cc-by-nc-sa-4.0`、`ja`、`text-to-speech`。
 - Hub 显示 `private=false`、`gated=false`；匿名访问数据集页、metadata 和音频均返回 HTTP 200。
 - v0.4 数据上传 commit：`10912f3105e697704aec078171a018025b7e17dc`。
+- v0.4 数据集卡风格优化 commit：`220328d1b10b8ba039621b2a65ebeee95d42d58b`。
 - 历史 v0.3 数据上传 commit：`d280730a2341b436e7465fbebce68b3e73015789`。
 
 ## 3. 发布边界
