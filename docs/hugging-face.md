@@ -1,8 +1,8 @@
 # Hugging Face 数据集
 
-- 版本：v0.2-preview
+- 版本：v0.3-preview
 - 日期：2026-11-30
-- 状态：公开预览已更新到 16 条，并通过匿名访问校验
+- 状态：公开预览已更新到 16 条全去伴奏训练版，并通过匿名访问校验
 - 地址：<https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice>
 
 ## 1. 当前内容
@@ -11,8 +11,8 @@
 |---|---|
 | 片段 | 16 条 / 41.03 秒 |
 | 来源集 | 4 集（e08_5、e09、e04、e01） |
-| 质量 | A 1 条 / B 15 条 |
-| 其中去伴奏训练版 | 9 条 / 25.67 秒 |
+| 质量 | B 16 条 |
+| 去伴奏训练版 | 16 条 / 41.03 秒 |
 | 说话人 | 仅 Sumomo |
 | 语言 | 日语音频与转写；中文翻译 |
 | 默认音频 | 16 kHz / 单声道 / PCM16 |
@@ -21,17 +21,18 @@
 | 数据文件 | `audio/`、`audio_32k/`、`metadata.csv`、`metadata.jsonl` |
 | 条款 | `LICENSE`、`VOICE-TERMS.md`、`NOTICE` |
 
-这是一条 **clip-level 预览**，不是完整数据集，也没有 train/val/test 切分。9 条去伴奏版使用 Demucs 人声轨并完成 A/B 确认；其余 7 条保留原音频，其中 6 条可听到背景声。`e09_id0135` 的音频可用性是根据用户说明推断，已在元数据中记录。
+这是一条 **clip-level 预览**，不是完整数据集，也没有 train/val/test 切分。全部 16 条公开训练音频都使用 Demucs 人声轨去伴奏，并完成原始音轨与 cleaned 版的 A/B 确认；原始混音只保留在本地用于溯源，不随 HF 分发。
 
 ## 2. 上传校验
 
 - 数据集创建并上传成功，随后切换为公开。
 - 从 HF 回下载后核对：16 个 `audio/`、16 个 `audio_32k/`、16 行 metadata。
 - 全部 32 个音频 SHA256 与本地正式候选一致。
+- metadata 中 `background_removed=true` 为 16/16，quality 为 B 16/16。
 - 数据集卡 frontmatter 已被 Hub 解析为 `cc-by-nc-sa-4.0`、`ja`、`text-to-speech`。
 - Hub 显示 `private=false`、`gated=false`；匿名访问数据集页、metadata 和音频均返回 HTTP 200。
-- v0.2 数据上传 commit：`5830b9005e795e8f54e8c6f3405ef333a3a0de3a`。
-- 数据集卡风格优化 commit：`097d4f8e6991f574120939837e8eb668d2f3f78c`。
+- v0.3 数据上传 commit：`d280730a2341b436e7465fbebce68b3e73015789`。
+- 历史 v0.2 数据上传 commit：`5830b9005e795e8f54e8c6f3405ef333a3a0de3a`。
 
 ## 3. 发布边界
 
