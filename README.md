@@ -6,6 +6,7 @@
 		<a href="https://madewithlove.org.in"><img alt="Made with Love" src="https://img.shields.io/badge/Made%20with-Love-ff69b4.svg"></a>
 		<a href="https://github.com/Anime2Real/Chobits-Sumomo-Voice"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Chobits--Sumomo--Voice-181717?logo=github"></a>
 		<a href="https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice"><img alt="Hugging Face Dataset" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Chobits--Sumomo--Voice-yellow"></a>
+		<a href="https://anime2real.github.io/Chobits-Sumomo-Voice/"><img alt="Listen on GitHub Pages" src="https://img.shields.io/badge/Listen-GitHub%20Pages-c43c6c"></a>
 		<a href="LICENSE"><img alt="License: CC BY-NC-SA 4.0" src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg"></a>
 		<a href="LICENSE-CODE"><img alt="Code: PolyForm NC 1.0.0" src="https://img.shields.io/badge/Code-PolyForm%20NC%201.0.0-orange.svg"></a>
 		<img alt="Language: Japanese" src="https://img.shields.io/badge/Language-Japanese-green.svg">
@@ -18,6 +19,8 @@
 > ⚠️ **注意**：原始动画音频的权利归其权利方所有。本数据集仅供学习、研究和非商用同人演示使用，禁止商业使用、冒充声优或宣称获得官方授权。
 
 > 🧪 **状态（2026-12-01）**：**v1.0 冻结版**，共 **23 条 / 71.27 秒**：**16 条正式 clip-level candidates + 7 条 experimental 扩展**，全部为 Demucs 去伴奏训练版。它不是完整剧集数据集，没有 train/val/test；仓库不包含音频，正式 `dataset/` 仍为空。详见 [`docs/hugging-face.md`](docs/hugging-face.md)。
+
+> **在线试听**：[anime2real.github.io/Chobits-Sumomo-Voice](https://anime2real.github.io/Chobits-Sumomo-Voice/) · 全部 23 条音频，支持亮/暗主题、筛选与连续播放；音频仍从 Hugging Face 加载，不随仓库分发。
 
 《人形电脑天使心》(Chobits) 中 **丝茉茉 (Sumomo / すもも)** 角色的语音数据集，可用于日语 TTS、语音克隆和小规模评测。
 

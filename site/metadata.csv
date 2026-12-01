@@ -1,0 +1,24 @@
+file_name,transcript_ja,translation_zh,speaker,episode,source,duration_s,quality,background_audio,background_removed,overlap,tier,formal_training_eligible,text_status,audio_review
+audio/id0016.wav,削除推奨データその1,建议删除的数据 第1项。,sumomo,e08_5,e08_5,1.94,B,false,true,false,T1_text_confirmed,true,human_text_confirmed,cleaned_ok
+audio/id0090.wav,はいデータが失われるところでした,是的，数据差点就丢失了。,sumomo,e08_5,e08_5,2.54,B,false,true,false,T1_text_confirmed,true,human_text_confirmed,cleaned_ok
+audio/e09_id0125.wav,接続中 接続中,连接中，连接中。,sumomo,e09,e09,2.22,B,false,true,false,T2_recut,true,human_text_confirmed,cleaned_ok
+audio/e09_id0126.wav,検索、ヒットします!,搜索命中。,sumomo,e09,e09,1.38,B,false,true,false,T2_recut,true,human_text_confirmed,cleaned_ok
+audio/e09_id0135.wav,ダウンロード終わりました,下载完成了。,sumomo,e09,e09,1.2,B,false,true,false,T2_recut,true,human_text_confirmed,cleaned_ok
+audio/rep_id0190.wav,それではナビゲーションを開始します,那么，开始导航。,sumomo,e04,e04,2.18,B,false,true,false,T2_recut,true,human_text_confirmed,cleaned_ok
+audio/e04_id0192.wav,だからそのまま食べ物じゃないです,哇，所以说那本来就不是食物啊！,sumomo,e04,e04,3.9,B,false,true,false,T2_speaker_only,true,human_text_confirmed,cleaned_ok
+audio/id0013.wav,削除推奨データを検索しますか,要搜索建议删除的数据吗？,sumomo,e08_5,e08_5,2.73,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
+audio/id0234.wav,のぞき部屋への道順と パソコンの充電の方法です,这是通往“窥视房间”的路线，以及给电脑充电的方法。,sumomo,e08_5,e08_5,4.14,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
+audio/e04_id0248.wav,買います買います買います買います,买、买、买、买。,sumomo,e04,e04,3.86,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
+audio/e04_id0173.wav,横切るまで待ちましょう,等到横向穿过去吧。,sumomo,e04,e04,1.9,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
+audio/e04_id0156.wav,12メートル戻って左折してくださーい,请往回走12米后左转。,sumomo,e04,e04,3.24,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
+audio/e04_id0224.wav,ますます偉いです,越来越了不起了。,sumomo,e04,e04,1.84,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
+audio/e04_id0177.wav,こっちは目的地でありません,这边不是目的地。,sumomo,e04,e04,2.12,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
+audio/e04_id0139.wav,これはただの広告です,这只是广告。,sumomo,e04,e04,2.04,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
+audio/e01_id0104.wav,相撲ですよろしくです,是相扑，请多关照。,sumomo,e01,e01,3.8,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
+audio/e08_5_bc_id0008.wav,ハードディスクの容量が残り少なくなりましたです,硬盘容量已经所剩不多了。,sumomo,e08_5,e08_5,4.48,B,false,true,false,E1_extended_experimental,false,human_text_inherited_unrechecked,cleaned_ok
+audio/e08_5_bc_id0009_id0010.wav,このままですとプログラム実行に支障をきたす恐れがあります使用頻度の低いデータの削除をおすすめしますです,如果继续这样，可能会影响程序运行。建议删除使用频率较低的数据。,sumomo,e08_5,e08_5,8.23,B,false,true,false,E1_extended_experimental,false,human_text_inherited_unrechecked,cleaned_ok
+audio/e08_5_bc_id0182.wav,はい削除推奨データその2,好，建议删除的数据 第2项。,sumomo,e08_5,e08_5,2.6,B,false,true,false,E1_extended_experimental,false,human_text_inherited_unrechecked,cleaned_ok
+audio/e08_5_bc_id0183.wav,ナビゲーションソフト内のパンツ屋さんまでの道順です,这是导航软件中到内裤店（パンツ屋さん）的路线。,sumomo,e08_5,e08_5,3.23,B,false,true,false,E1_extended_experimental,false,human_text_inherited_unrechecked,cleaned_ok
+audio/rep_id0023.wav,おめでとう おめでとう お引っ越し おめでとう,恭喜恭喜，乔迁之喜！,sumomo,e01,e01,4.6,B,false,true,false,E1_extended_experimental,false,human_text_inherited_unrechecked,cleaned_ok
+audio/rep_id0024.wav,マスター この人怖いです,主人，这个人好可怕。,sumomo,e01,e01,2.64,B,false,true,false,E1_extended_experimental,false,human_text_inherited_unrechecked,cleaned_ok
+audio/rep_id0192.wav,大きく手足を振って元気よく参りましょう,大幅度摆动手脚，精神饱满地出发吧。,sumomo,e04,e04,4.46,B,false,true,false,E1_extended_experimental,false,human_text_inherited_unrechecked,cleaned_ok

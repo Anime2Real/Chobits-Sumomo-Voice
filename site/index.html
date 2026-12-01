@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumomo Voice v1.0 · 试听</title>
+<meta name="description" content="Chobits-Sumomo-Voice v1.0 全部 23 条音频在线试听：16 条正式 + 7 条实验，Demucs 去伴奏。">
+<meta name="theme-color" content="#141218">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ff8fb3'/%3E%3Ccircle cx='24' cy='28' r='4' fill='%23141218'/%3E%3Ccircle cx='40' cy='28' r='4' fill='%23141218'/%3E%3Cpath d='M24 40c5 4 11 4 16 0' stroke='%23141218' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("sumomo-theme");
+    var theme = (saved === "light" || saved === "dark") ? saved :
+      (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --bg: #141218;
+    --bg-soft: #1b1820;
+    --card: #201c25;
+    --card-hover: #26212d;
+    --line: #322c3a;
+    --line-strong: #41394b;
+    --text: #f2eef5;
+    --muted: #a99fb5;
+    --dim: #776d84;
+    --accent: #ff8fb3;
+    --accent-soft: rgba(255, 143, 179, .14);
+    --accent-soft-strong: rgba(255, 143, 179, .24);
+    --accent-border: rgba(255, 143, 179, .55);
+    --accent-ring: rgba(255, 143, 179, .18);
+    --formal: #74d6ab;
+    --formal-soft: rgba(116, 214, 171, .12);
+    --formal-border: rgba(116, 214, 171, .4);
+    --exp: #f0b35e;
+    --exp-soft: rgba(240, 179, 94, .12);
+    --exp-border: rgba(240, 179, 94, .55);
+    --panel: rgba(32, 28, 37, .55);
+    --glow-pink: rgba(255, 143, 179, .13);
+    --glow-green: rgba(116, 214, 171, .07);
+    --shadow: rgba(0, 0, 0, .22);
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a99fb5' stroke-width='1.4'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    --bg: #f7f2f4;
+    --bg-soft: #efe8ec;
+    --card: #fffdfe;
+    --card-hover: #fbf6f9;
+    --line: #e6dce3;
+    --line-strong: #d3c3ce;
+    --text: #241d27;
+    --muted: #6d5f70;
+    --dim: #918393;
+    --accent: #c43c6c;
+    --accent-soft: rgba(196, 60, 108, .09);
+    --accent-soft-strong: rgba(196, 60, 108, .16);
+    --accent-border: rgba(196, 60, 108, .45);
+    --accent-ring: rgba(196, 60, 108, .14);
+    --formal: #157a58;
+    --formal-soft: rgba(21, 122, 88, .09);
+    --formal-border: rgba(21, 122, 88, .4);
+    --exp: #9a5f0c;
+    --exp-soft: rgba(154, 95, 12, .10);
+    --exp-border: rgba(154, 95, 12, .5);
+    --panel: rgba(255, 255, 255, .65);
+    --glow-pink: rgba(255, 143, 179, .20);
+    --glow-green: rgba(116, 214, 171, .10);
+    --shadow: rgba(90, 55, 75, .14);
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236d5f70' stroke-width='1.4'/%3E%3C/svg%3E");
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    color: var(--text);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC",
+          "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+    background:
+      radial-gradient(900px 420px at 12% -8%, var(--glow-pink), transparent 62%),
+      radial-gradient(760px 380px at 92% 4%, var(--glow-green), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  .wrap { width: min(1060px, calc(100% - 40px)); margin: 0 auto; }
+  header { padding: 58px 0 26px; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent); font-size: 12px; font-weight: 650;
+    letter-spacing: .14em; text-transform: uppercase;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--accent); }
+  .theme-btn {
+    display: inline-flex; align-items: center; gap: 7px; flex: none;
+    padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px;
+    background: var(--bg-soft); color: var(--muted); font: inherit; font-size: 12.5px;
+    cursor: pointer; white-space: nowrap;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--line-strong); }
+  .theme-btn svg { width: 14px; height: 14px; flex: none; }
+  .icon-sun { display: none; }
+  html[data-theme="light"] .icon-sun { display: inline; }
+  html[data-theme="light"] .icon-moon { display: none; }
+  h1 {
+    margin: 12px 0 10px; font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.15; letter-spacing: -.01em; font-weight: 720;
+  }
+  h1 small { color: var(--dim); font-weight: 450; font-size: .42em; letter-spacing: .04em; }
+  .sub { margin: 0; color: var(--muted); max-width: 760px; }
+  .sub a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-border); }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 22px;
+    padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--panel);
+  }
+  .stat { display: flex; align-items: baseline; gap: 7px; }
+  .stat b { font-size: 19px; font-weight: 680; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--dim); font-size: 12.5px; }
+  .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); align-self: center; }
+
+  .controls {
+    position: sticky; top: 0; z-index: 10;
+    margin: 26px 0 20px; padding: 14px 0 13px;
+    background: linear-gradient(var(--bg) 78%, transparent);
+  }
+  .control-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .search {
+    flex: 1 1 240px; min-width: 200px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg-soft);
+  }
+  .search svg { flex: none; opacity: .5; }
+  .search input {
+    flex: 1; min-width: 0; padding: 9px 0; border: 0; outline: 0;
+    background: transparent; color: var(--text); font: inherit; font-size: 14px;
+  }
+  .search input::placeholder { color: var(--dim); }
+  .seg {
+    display: inline-flex; padding: 3px; gap: 2px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--bg-soft);
+  }
+  .seg button {
+    border: 0; border-radius: 7px; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13px; padding: 6px 11px; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .seg button:hover { color: var(--text); }
+  .seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: 620; }
+  select {
+    padding: 8px 30px 8px 11px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg-soft) var(--select-arrow) no-repeat right 11px center;
+    color: var(--text); font: inherit; font-size: 13px; appearance: none; cursor: pointer;
+  }
+  .play-all {
+    margin-left: auto; padding: 9px 16px; border: 1px solid var(--accent-border);
+    border-radius: 10px; background: var(--accent-soft); color: var(--accent);
+    font: inherit; font-size: 13.5px; font-weight: 650; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .play-all:hover { background: var(--accent-soft-strong); }
+  .play-all.active { background: var(--accent-soft-strong); border-color: var(--accent); }
+  .meta-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 11px; color: var(--dim); font-size: 12.5px;
+  }
+  .meta-row b { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 14px; }
+  .clip {
+    display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px;
+    padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--card); transition: border-color .15s, background .15s, transform .15s;
+  }
+  .clip:hover { background: var(--card-hover); border-color: var(--line-strong); }
+  .clip.is-playing {
+    border-color: var(--accent-border);
+    box-shadow: 0 0 0 1px var(--accent-ring), 0 8px 30px var(--shadow);
+  }
+  .clip.experimental { border-left: 2px solid var(--exp-border); }
+  .clip.formal { border-left: 2px solid var(--formal-border); }
+  .topline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .num {
+    color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums;
+    font-weight: 650; letter-spacing: .04em;
+  }
+  .ep {
+    color: var(--muted); font-size: 12px; padding: 1px 8px;
+    border: 1px solid var(--line); border-radius: 99px;
+  }
+  .badge {
+    font-size: 11.5px; font-weight: 650; padding: 1px 8px; border-radius: 99px;
+    letter-spacing: .02em;
+  }
+  .badge.formal { color: var(--formal); background: var(--formal-soft); }
+  .badge.exp { color: var(--exp); background: var(--exp-soft); }
+  .dur { margin-left: auto; color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .ja {
+    margin: 12px 0 4px; font-size: 18px; line-height: 1.55; letter-spacing: .01em;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Songti SC", serif;
+  }
+  .zh { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .status { margin: 10px 0 0; color: var(--dim); font-size: 11.5px; }
+  .status .warn { color: var(--exp); }
+  .player { display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+  audio { width: 100%; height: 36px; }
+  .file {
+    color: var(--dim); font-size: 11px; text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .file:hover { color: var(--accent); }
+  .empty {
+    padding: 60px 20px; text-align: center; color: var(--dim);
+    border: 1px dashed var(--line); border-radius: 14px;
+  }
+  footer {
+    margin: 30px 0 56px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--dim); font-size: 12px; line-height: 1.8;
+  }
+  footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  footer a:hover { color: var(--accent); border-bottom-color: var(--accent-border); }
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 28px); }
+    header { padding-top: 40px; }
+    .clip { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+    .player { gap: 5px; }
+    .file { text-align: left; }
+    .play-all { margin-left: 0; }
+    .meta-row { flex-wrap: wrap; gap: 3px 10px; }
+    .meta-row > span:nth-child(2) { display: none; }
+    .meta-row > span:first-child { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hero-top">
+      <div class="eyebrow">Chobits-Sumomo-Voice · v1.0</div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换亮色 / 暗色主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <span id="themeLabel">暗色</span>
+      </button>
+    </div>
+    <h1>すもも 语音试听 <small>Sumomo Voice</small></h1>
+    <p class="sub">公开预览 v1.0 的全部 23 条音频，71.27 秒。全部使用 Demucs 去伴奏训练版，quality B。
+      数据来自 <a href="https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice" target="_blank" rel="noreferrer">Hugging Face 数据集</a>。</p>
+    <div class="stats">
+      <div class="stat"><b>23</b><span>条片段</span></div>
+      <div class="dot"></div>
+      <div class="stat"><b>71.27s</b><span>总时长</span></div>
+      <div class="dot"></div>
+      <div class="stat"><b>16</b><span>条正式 / 41.03s</span></div>
+      <div class="dot"></div>
+      <div class="stat"><b>7</b><span>条实验 / 30.24s</span></div>
+      <div class="dot"></div>
+      <div class="stat"><b>4</b><span>个来源集</span></div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="筛选与播放控制">
+    <div class="control-row">
+      <label class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="搜索日文、中文或片段 ID…" autocomplete="off">
+      </label>
+      <div class="seg" id="tier" role="group" aria-label="筛选类型">
+        <button data-tier="all" class="on">全部</button>
+        <button data-tier="formal">正式</button>
+        <button data-tier="experimental">实验</button>
+      </div>
+      <select id="ep" aria-label="按来源集筛选">
+        <option value="all">全部集数</option>
+        <option value="e01">第 1 话</option><option value="e04">第 4 话</option><option value="e08_5">第 8.5 话</option><option value="e09">第 9 话</option>
+      </select>
+      <div class="seg" id="rate" role="group" aria-label="采样率">
+        <button data-rate="16" class="on">16 kHz</button>
+        <button data-rate="32">32 kHz</button>
+      </div>
+      <button class="play-all" id="playAll">连续播放</button>
+    </div>
+    <div class="meta-row">
+      <span>显示 <b id="count">23</b> / 23 条</span>
+      <span>·</span>
+      <span id="modeNote">默认 16 kHz；切换采样率会保留当前播放位置</span>
+    </div>
+  </section>
+
+  <main class="list" id="list"></main>
+
+  <footer>
+    仅限非商用研究、学习与同人演示；禁止商业使用、冒充声优或宣称获得官方授权。
+    角色、动画、音乐与声优权利归相关权利方，权利方要求时将下架。<br>
+    数据：<a href="metadata.csv">metadata.csv</a> · <a href="metadata.jsonl">metadata.jsonl</a> ·
+    <a href="https://github.com/Anime2Real/Chobits-Sumomo-Voice" target="_blank" rel="noreferrer">GitHub 仓库</a> ·
+    <a href="https://github.com/Anime2Real/Chobits-Sumomo-Voice/blob/main/VOICE-TERMS.md" target="_blank" rel="noreferrer">使用条款</a><br>
+    音频通过 Hugging Face 在线加载，不随 GitHub 仓库分发。
+  </footer>
+</div>
+
+<script>
+const CLIPS = [
+  {
+    "id": "id0016",
+    "ja": "削除推奨データその1",
+    "zh": "建议删除的数据 第1项。",
+    "ep": "e08_5",
+    "epLabel": "第 8.5 话",
+    "dur": 1.94,
+    "formal": true,
+    "tier": "T1_text_confirmed",
+    "file16": "audio/id0016.wav",
+    "file32": "audio_32k/id0016.wav"
+  },
+  {
+    "id": "id0090",
+    "ja": "はいデータが失われるところでした",
+    "zh": "是的，数据差点就丢失了。",
+    "ep": "e08_5",
+    "epLabel": "第 8.5 话",
+    "dur": 2.54,
+    "formal": true,
+    "tier": "T1_text_confirmed",
+    "file16": "audio/id0090.wav",
+    "file32": "audio_32k/id0090.wav"
+  },
+  {
+    "id": "e09_id0125",
+    "ja": "接続中 接続中",
+    "zh": "连接中，连接中。",
+    "ep": "e09",
+    "epLabel": "第 9 话",
+    "dur": 2.22,
+    "formal": true,
+    "tier": "T2_recut",
+    "file16": "audio/e09_id0125.wav",
+    "file32": "audio_32k/e09_id0125.wav"
+  },
+  {
+    "id": "e09_id0126",
+    "ja": "検索、ヒットします!",
+    "zh": "搜索命中。",
+    "ep": "e09",
+    "epLabel": "第 9 话",
+    "dur": 1.38,
+    "formal": true,
+    "tier": "T2_recut",
+    "file16": "audio/e09_id0126.wav",
+    "file32": "audio_32k/e09_id0126.wav"
+  },
+  {
+    "id": "e09_id0135",
+    "ja": "ダウンロード終わりました",
+    "zh": "下载完成了。",
+    "ep": "e09",
+    "epLabel": "第 9 话",
+    "dur": 1.2,
+    "formal": true,
+    "tier": "T2_recut",
+    "file16": "audio/e09_id0135.wav",
+    "file32": "audio_32k/e09_id0135.wav"
+  },
+  {
+    "id": "rep_id0190",
+    "ja": "それではナビゲーションを開始します",
+    "zh": "那么，开始导航。",
+    "ep": "e04",
+    "epLabel": "第 4 话",
+    "dur": 2.18,
+    "formal": true,
+    "tier": "T2_recut",
+    "file16": "audio/rep_id0190.wav",
+    "file32": "audio_32k/rep_id0190.wav"
+  },
+  {
+    "id": "e04_id0192",
+    "ja": "だからそのまま食べ物じゃないです",
+    "zh": "哇，所以说那本来就不是食物啊！",
+    "ep": "e04",
+    "epLabel": "第 4 话",
+    "dur": 3.9,
+    "formal": true,
+    "tier": "T2_speaker_only",
+    "file16": "audio/e04_id0192.wav",
+    "file32": "audio_32k/e04_id0192.wav"
+  },
+  {
+    "id": "id0013",
+    "ja": "削除推奨データを検索しますか",
+    "zh": "要搜索建议删除的数据吗？",
+    "ep": "e08_5",
+    "epLabel": "第 8.5 话",
+    "dur": 2.73,
+    "formal": true,
+    "tier": "T2_cleaned",
+    "file16": "audio/id0013.wav",
+    "file32": "audio_32k/id0013.wav"
+  },
+  {
+    "id": "id0234",
+    "ja": "のぞき部屋への道順と パソコンの充電の方法です",
+    "zh": "这是通往“窥视房间”的路线，以及给电脑充电的方法。",
+    "ep": "e08_5",
+    "epLabel": "第 8.5 话",
+    "dur": 4.14,
+    "formal": true,
+    "tier": "T2_cleaned",
+    "file16": "audio/id0234.wav",
+    "file32": "audio_32k/id0234.wav"
+  },
+  {
+    "id": "e04_id0248",
+    "ja": "買います買います買います買います",
+    "zh": "买、买、买、买。",
+    "ep": "e04",
+    "epLabel": "第 4 话",
+    "dur": 3.86,
+    "formal": true,
+    "tier": "T2_cleaned",
+    "file16": "audio/e04_id0248.wav",
+    "file32": "audio_32k/e04_id0248.wav"
+  },
+  {
+    "id": "e04_id0173",
+    "ja": "横切るまで待ちましょう",
+    "zh": "等到横向穿过去吧。",
+    "ep": "e04",
+    "epLabel": "第 4 话",
+    "dur": 1.9,
+    "formal": true,
+    "tier": "T2_cleaned",
+    "file16": "audio/e04_id0173.wav",
+    "file32": "audio_32k/e04_id0173.wav"
+  },
+  {
+    "id": "e04_id0156",
+    "ja": "12メートル戻って左折してくださーい",
+    "zh": "请往回走12米后左转。",
+    "ep": "e04",
+    "epLabel": "第 4 话",
+    "dur": 3.24,
+    "formal": true,
+    "tier": "T2_cleaned",
+    "file16": "audio/e04_id0156.wav",
+    "file32": "audio_32k/e04_id0156.wav"
+  },
+  {
+    "id": "e04_id0224",
+    "ja": "ますます偉いです",
+    "zh": "越来越了不起了。",
+    "ep": "e04",
+    "epLabel": "第 4 话",
+    "dur": 1.84,
+    "formal": true,
+    "tier": "T2_cleaned",
+    "file16": "audio/e04_id0224.wav",
+    "file32": "audio_32k/e04_id0224.wav"
+  },
+  {
+    "id": "e04_id0177",
+    "ja": "こっちは目的地でありません",
+    "zh": "这边不是目的地。",
+    "ep": "e04",
+    "epLabel": "第 4 话",
+    "dur": 2.12,
+    "formal": true,
+    "tier": "T2_cleaned",
+    "file16": "audio/e04_id0177.wav",
+    "file32": "audio_32k/e04_id0177.wav"
+  },
+  {
+    "id": "e04_id0139",
+    "ja": "これはただの広告です",
+    "zh": "这只是广告。",
+    "ep": "e04",
+    "epLabel": "第 4 话",
+    "dur": 2.04,
+    "formal": true,
+    "tier": "T2_cleaned",
+    "file16": "audio/e04_id0139.wav",
+    "file32": "audio_32k/e04_id0139.wav"
+  },
+  {
+    "id": "e01_id0104",
+    "ja": "相撲ですよろしくです",
+    "zh": "是相扑，请多关照。",
+    "ep": "e01",
+    "epLabel": "第 1 话",
+    "dur": 3.8,
+    "formal": true,
+    "tier": "T2_cleaned",
+    "file16": "audio/e01_id0104.wav",
+    "file32": "audio_32k/e01_id0104.wav"
+  },
+  {
+    "id": "e08_5_bc_id0008",
+    "ja": "ハードディスクの容量が残り少なくなりましたです",
+    "zh": "硬盘容量已经所剩不多了。",
+    "ep": "e08_5",
+    "epLabel": "第 8.5 话",
+    "dur": 4.48,
+    "formal": false,
+    "tier": "E1_extended_experimental",
+    "file16": "audio/e08_5_bc_id0008.wav",
+    "file32": "audio_32k/e08_5_bc_id0008.wav"
+  },
+  {
+    "id": "e08_5_bc_id0009_id0010",
+    "ja": "このままですとプログラム実行に支障をきたす恐れがあります使用頻度の低いデータの削除をおすすめしますです",
+    "zh": "如果继续这样，可能会影响程序运行。建议删除使用频率较低的数据。",
+    "ep": "e08_5",
+    "epLabel": "第 8.5 话",
+    "dur": 8.23,
+    "formal": false,
+    "tier": "E1_extended_experimental",
+    "file16": "audio/e08_5_bc_id0009_id0010.wav",
+    "file32": "audio_32k/e08_5_bc_id0009_id0010.wav"
+  },
+  {
+    "id": "e08_5_bc_id0182",
+    "ja": "はい削除推奨データその2",
+    "zh": "好，建议删除的数据 第2项。",
+    "ep": "e08_5",
+    "epLabel": "第 8.5 话",
+    "dur": 2.6,
+    "formal": false,
+    "tier": "E1_extended_experimental",
+    "file16": "audio/e08_5_bc_id0182.wav",
+    "file32": "audio_32k/e08_5_bc_id0182.wav"
+  },
+  {
+    "id": "e08_5_bc_id0183",
+    "ja": "ナビゲーションソフト内のパンツ屋さんまでの道順です",
+    "zh": "这是导航软件中到内裤店（パンツ屋さん）的路线。",
+    "ep": "e08_5",
+    "epLabel": "第 8.5 话",
+    "dur": 3.23,
+    "formal": false,
+    "tier": "E1_extended_experimental",
+    "file16": "audio/e08_5_bc_id0183.wav",
+    "file32": "audio_32k/e08_5_bc_id0183.wav"
+  },
+  {
+    "id": "rep_id0023",
+    "ja": "おめでとう おめでとう お引っ越し おめでとう",
+    "zh": "恭喜恭喜，乔迁之喜！",
+    "ep": "e01",
+    "epLabel": "第 1 话",
+    "dur": 4.6,
+    "formal": false,
+    "tier": "E1_extended_experimental",
+    "file16": "audio/rep_id0023.wav",
+    "file32": "audio_32k/rep_id0023.wav"
+  },
+  {
+    "id": "rep_id0024",
+    "ja": "マスター この人怖いです",
+    "zh": "主人，这个人好可怕。",
+    "ep": "e01",
+    "epLabel": "第 1 话",
+    "dur": 2.64,
+    "formal": false,
+    "tier": "E1_extended_experimental",
+    "file16": "audio/rep_id0024.wav",
+    "file32": "audio_32k/rep_id0024.wav"
+  },
+  {
+    "id": "rep_id0192",
+    "ja": "大きく手足を振って元気よく参りましょう",
+    "zh": "大幅度摆动手脚，精神饱满地出发吧。",
+    "ep": "e04",
+    "epLabel": "第 4 话",
+    "dur": 4.46,
+    "formal": false,
+    "tier": "E1_extended_experimental",
+    "file16": "audio/rep_id0192.wav",
+    "file32": "audio_32k/rep_id0192.wav"
+  }
+];
+const AUDIO_BASE = "https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice/resolve/main/";
+
+const state = {
+  tier: "all", ep: "all", q: "", rate: "16",
+  playlist: false, playlistIndex: -1, active: null
+};
+
+const listEl = document.getElementById("list");
+const countEl = document.getElementById("count");
+const playAllBtn = document.getElementById("playAll");
+const themeBtn = document.getElementById("themeBtn");
+const themeLabel = document.getElementById("themeLabel");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+const byId = id => CLIPS.find(c => c.id === id);
+const srcFor = c => AUDIO_BASE + (state.rate === "16" ? c.file16 : c.file32);
+const relFor = c => state.rate === "16" ? c.file16 : c.file32;
+const esc = s => s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+
+function syncTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const dark = theme === "dark";
+  themeLabel.textContent = dark ? "暗色" : "亮色";
+  const label = dark ? "当前暗色主题，点击切换到亮色" : "当前亮色主题，点击切换到暗色";
+  themeBtn.setAttribute("aria-label", label);
+  themeBtn.title = label;
+  if (themeMeta) themeMeta.content = dark ? "#141218" : "#f7f2f4";
+}
+
+syncTheme(document.documentElement.getAttribute("data-theme") || "dark");
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  syncTheme(next);
+  try { localStorage.setItem("sumomo-theme", next); } catch (e) {}
+});
+
+function visible() {
+  const q = state.q.trim().toLowerCase();
+  return CLIPS.filter(c =>
+    (state.tier === "all" || (state.tier === "formal") === c.formal) &&
+    (state.ep === "all" || c.ep === state.ep) &&
+    (!q || (c.ja + " " + c.zh + " " + c.id + " " + c.ep).toLowerCase().includes(q))
+  );
+}
+
+function pauseAll() {
+  document.querySelectorAll("audio").forEach(a => a.pause());
+  state.active = null;
+}
+
+function stopPlaylist() {
+  state.playlist = false;
+  state.playlistIndex = -1;
+  playAllBtn.textContent = "连续播放";
+  playAllBtn.classList.remove("active");
+}
+
+function startPlaylist() {
+  const list = visible();
+  if (!list.length) return;
+  state.playlist = true;
+  state.playlistIndex = 0;
+  playAllBtn.textContent = "停止连播";
+  playAllBtn.classList.add("active");
+  playAt(0, false);
+}
+
+function playAt(i, scroll) {
+  const list = visible();
+  const clip = list[i];
+  if (!clip) { stopPlaylist(); return; }
+  state.playlistIndex = i;
+  const audio = listEl.querySelector('audio[data-id="' + clip.id + '"]');
+  if (!audio) return;
+  audio.play().catch(() => {});
+  if (scroll) audio.closest(".clip").scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
+function makeCard(c, index) {
+  const card = document.createElement("article");
+  card.className = "clip " + (c.formal ? "formal" : "experimental");
+  card.dataset.id = c.id;
+  const status = c.formal
+    ? "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认"
+    : '<span class="warn">文本沿用旧结果，尚未独立逐字复核</span> · 说话人已确认 · 去伴奏 A/B 确认';
+  card.innerHTML = `
+    <div class="body">
+      <div class="topline">
+        <span class="num">${String(index).padStart(2, "0")}</span>
+        <span class="ep">${c.epLabel}</span>
+        <span class="badge ${c.formal ? "formal" : "exp"}" title="${esc(c.tier)}">${c.formal ? "正式" : "实验"}</span>
+        <span class="dur">${c.dur.toFixed(2)} s</span>
+      </div>
+      <p class="ja" lang="ja">${esc(c.ja)}</p>
+      <p class="zh">${esc(c.zh)}</p>
+      <p class="status">${status}</p>
+    </div>
+    <div class="player">
+      <audio controls preload="none" data-id="${c.id}" src="${esc(srcFor(c))}"></audio>
+      <a class="file" href="${esc(srcFor(c))}" target="_blank" rel="noreferrer">${esc(relFor(c))}</a>
+    </div>`;
+  const audio = card.querySelector("audio");
+  audio.addEventListener("play", () => {
+    document.querySelectorAll("audio").forEach(a => { if (a !== audio) a.pause(); });
+    document.querySelectorAll(".clip").forEach(el => el.classList.remove("is-playing"));
+    card.classList.add("is-playing");
+    state.active = c.id;
+    if (state.playlist) {
+      const i = visible().findIndex(x => x.id === c.id);
+      if (i >= 0) state.playlistIndex = i;
+    }
+  });
+  audio.addEventListener("pause", () => card.classList.remove("is-playing"));
+  audio.addEventListener("ended", () => {
+    if (!state.playlist) return;
+    const list = visible();
+    if (state.playlistIndex + 1 < list.length) playAt(state.playlistIndex + 1, true);
+    else stopPlaylist();
+  });
+  return card;
+}
+
+function render() {
+  const list = visible();
+  countEl.textContent = list.length;
+  listEl.innerHTML = "";
+  if (!list.length) {
+    listEl.innerHTML = '<p class="empty">没有匹配的片段。换个关键词或筛选条件试试。</p>';
+    return;
+  }
+  list.forEach((c, i) => listEl.appendChild(makeCard(c, CLIPS.indexOf(c) + 1)));
+}
+
+document.getElementById("q").addEventListener("input", e => {
+  state.q = e.target.value;
+  pauseAll(); stopPlaylist(); render();
+});
+document.querySelectorAll("#tier button").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("#tier button").forEach(b => b.classList.toggle("on", b === btn));
+  state.tier = btn.dataset.tier;
+  pauseAll(); stopPlaylist(); render();
+}));
+document.getElementById("ep").addEventListener("change", e => {
+  state.ep = e.target.value;
+  pauseAll(); stopPlaylist(); render();
+});
+document.querySelectorAll("#rate button").forEach(btn => btn.addEventListener("click", () => {
+  if (state.rate === btn.dataset.rate) return;
+  const active = state.active ? listEl.querySelector('audio[data-id="' + state.active + '"]') : null;
+  const t = active ? active.currentTime : 0;
+  const wasPlaying = active && !active.paused;
+  state.rate = btn.dataset.rate;
+  document.querySelectorAll("#rate button").forEach(b => b.classList.toggle("on", b === btn));
+  document.querySelectorAll("audio").forEach(a => {
+    const c = byId(a.dataset.id);
+    const link = a.parentElement.querySelector(".file");
+    a.src = srcFor(c);
+    link.textContent = relFor(c);
+    link.href = srcFor(c);
+    if (c.id === state.active) {
+      a.addEventListener("loadedmetadata", () => {
+        if (t) a.currentTime = Math.min(t, Math.max(0, (a.duration || t) - 0.02));
+        if (wasPlaying) a.play().catch(() => {});
+      }, { once: true });
+    }
+  });
+}));
+playAllBtn.addEventListener("click", () => {
+  if (state.playlist) stopPlaylist();
+  else startPlaylist();
+});
+
+render();
+</script>
+</body>
+</html>
