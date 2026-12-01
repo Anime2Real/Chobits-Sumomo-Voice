@@ -1,8 +1,8 @@
 # Hugging Face 数据集
 
-- 版本：v0.4-preview
-- 日期：2026-11-30
-- 状态：公开预览已更新到 23 条（16 formal + 7 experimental），全部去伴奏，并通过匿名访问校验
+- 版本：v1.0
+- 日期：2026-12-01
+- 状态：公开 v1.0 冻结版：23 条（16 formal + 7 experimental），全部去伴奏；数据文件与 v0.4-preview 相同
 - 地址：<https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice>
 
 ## 1. 当前内容
@@ -33,6 +33,8 @@
 - metadata 中 `background_removed=true` 为 23/23，`formal_training_eligible=true` 为 16 条，quality 为 B 23/23。
 - 数据集卡 frontmatter 已被 Hub 解析为 `cc-by-nc-sa-4.0`、`ja`、`text-to-speech`。
 - Hub 显示 `private=false`、`gated=false`；匿名访问数据集页、metadata 和音频均返回 HTTP 200。
+- v1.0 为版本标识与数据集卡更新：音频和 metadata 沿用 v0.4-preview，数据上传 commit 不变。
+- v1.0 数据集卡 commit：`5ccbd2d4343ec61559f7c9314ba7a3220bee76e7`。
 - v0.4 数据上传 commit：`10912f3105e697704aec078171a018025b7e17dc`。
 - v0.4 数据集卡风格优化 commit：`220328d1b10b8ba039621b2a65ebeee95d42d58b`。
 - 历史 v0.3 数据上传 commit：`d280730a2341b436e7465fbebce68b3e73015789`。

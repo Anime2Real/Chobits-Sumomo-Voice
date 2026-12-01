@@ -1,8 +1,8 @@
 # Dataset — Sumomo 语音数据集
 
-- 版本：v0.8
-- 日期：2026-11-30
-- 状态：**正式数据集仍为 schema；本地已有 16 条 formal clip-level candidates + 7 条 experimental 扩展，全部使用去伴奏训练版；音频、标签和构建产物均不入库**
+- 版本：v1.0
+- 日期：2026-12-01
+- 状态：**仓库内正式数据集仍为 schema；HF 公开 v1.0 冻结 23 条（16 条 formal + 7 条 experimental），全部使用去伴奏训练版；音频、标签和构建产物均不入库**
 - 上级文档：[README](../README.md) · [VOICE-TERMS.md](../VOICE-TERMS.md) · [metadata schema](../pipeline/metadata_schema.py)
 
 ---
@@ -109,6 +109,7 @@ dataset/
 
 | 日期 | 版本 | 内容 |
 |---|---|---|
+| 2026-12-01 | v1.0 | 版本号提升到 1.0；HF 冻结 23 条，数据内容与 v0.4-preview 相同 |
 | 2026-11-30 | v0.8 | 新增 7 条 experimental 扩展；HF v0.4 |
 | 2026-11-30 | v0.7 | 全部 16 条改用去伴奏训练版；HF v0.3 |
 | 2026-11-30 | v0.6 | HF 预览扩展到 16 条；9 条去伴奏训练版完成人工 A/B |

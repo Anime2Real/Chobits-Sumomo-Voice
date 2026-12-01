@@ -17,7 +17,7 @@
 
 > ⚠️ **注意**：原始动画音频的权利归其权利方所有。本数据集仅供学习、研究和非商用同人演示使用，禁止商业使用、冒充声优或宣称获得官方授权。
 
-> 🧪 **状态（2026-11-30）**：公开 **v0.4-preview**，共 **23 条 / 71.27 秒**：**16 条正式 clip-level candidates + 7 条 experimental 扩展**，全部为 Demucs 去伴奏训练版。它不是完整数据集；仓库不包含音频，正式 `dataset/` 仍为空。详见 [`docs/hugging-face.md`](docs/hugging-face.md)。
+> 🧪 **状态（2026-12-01）**：**v1.0 冻结版**，共 **23 条 / 71.27 秒**：**16 条正式 clip-level candidates + 7 条 experimental 扩展**，全部为 Demucs 去伴奏训练版。它不是完整剧集数据集，没有 train/val/test；仓库不包含音频，正式 `dataset/` 仍为空。详见 [`docs/hugging-face.md`](docs/hugging-face.md)。
 
 《人形电脑天使心》(Chobits) 中 **丝茉茉 (Sumomo / すもも)** 角色的语音数据集，可用于日语 TTS、语音克隆和小规模评测。
 
@@ -209,6 +209,7 @@ V0 的详细步骤见 [`docs/extraction.md`](docs/extraction.md)、[`docs/annota
 
 | 日期 | 版本 | 内容 |
 |---|---|---|
+| 2026-12-01 | v1.0 | 版本号提升到 1.0：冻结 23 条 / 71.27 秒；数据内容与 HF v0.4-preview 相同 |
 | 2026-11-30 | v0.9 | 新增 7 条 experimental 扩展至 23 条；全部使用去伴奏训练版 |
 | 2026-11-30 | v0.8 | 全部 16 条改用 Demucs 去伴奏训练版；HF v0.3 与文档同步 |
 | 2026-11-30 | v0.7 | 按 Chii-Voice 风格重排 README：徽章、统计、结构、用法、流程与引用 |
