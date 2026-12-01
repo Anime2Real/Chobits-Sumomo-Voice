@@ -1,13 +1,13 @@
 # V0 试点状态（实验性，未发布）
 
-- 版本：v0.4
+- 版本：v0.5
 - 日期：2026-11-30
-- 状态：已得到 16 条 formal clip-level candidates + 7 条 experimental 扩展，全部使用去伴奏训练版；完整正式数据集仍为空，音频与实验产物均不入库
+- 状态：已得到 15 条 formal clip-level candidates + 7 条 experimental 扩展，全部使用去伴奏训练版；`e04_id0192` 因伴奏残留已排除。完整正式数据集仍为空，音频与实验产物均不入库
 - 关联：[README](../README.md) · [dataset/README](../dataset/README.md) · [VOICE-TERMS](../VOICE-TERMS.md) · [quality](quality.md)
 
 ## 1. 结论
 
-V0 尚未完成。当前实验池用于验证抽轨、人声分离、转写、说话人筛选、边界重切和去重流程；其中 16 条成为 **formal clip-level candidates**，另有 7 条为 experimental 扩展。全部 23 条使用 Demucs 去伴奏并完成音频 A/B；7 条 experimental 的说话人和音频已确认，但日文文本沿用此前结果，尚未独立逐字复核。它们**不是完整正式数据集，也不随仓库分发**。
+V0 尚未完成。当前实验池用于验证抽轨、人声分离、转写、说话人筛选、边界重切和去重流程；其中 15 条成为 **formal clip-level candidates**，另有 7 条为 experimental 扩展。`e04_id0192` 因 cleaned 版仍有可闻伴奏残留，已从公开预览排除。其余 22 条使用 Demucs 去伴奏并完成音频 A/B；7 条 experimental 的说话人和音频已确认，但日文文本沿用此前结果，尚未独立逐字复核。它们**不是完整正式数据集，也不随仓库分发**。
 
 与 Chii-Voice 的正式数据集相比，Sumomo 仍缺少足够的数据量、完整的说话人覆盖，以及可复现的正式发布产物。
 
@@ -43,18 +43,18 @@ V0 尚未完成。当前实验池用于验证抽轨、人声分离、转写、�
 
 | 口径 | 条数 | 时长 |
 |---|---:|---:|
-| formal clip-level candidates | 16 | 41.03 s |
+| formal clip-level candidates | 15 | 37.13 s |
 | experimental 扩展 | 7 | 30.24 s |
-| 公开预览合计 | 23 | 71.27 s |
-| quality B（Demucs 去伴奏训练版） | 23 | 71.27 s |
+| 公开预览合计 | 22 | 67.37 s |
+| quality B（Demucs 去伴奏训练版） | 22 | 67.37 s |
 | 完整正式数据集 | 0 | 0.00 s |
 
-这 16 条 formal 候选满足：说话人已确认、人工确认日文文本、音频抽听可用、无其他角色重叠。新增的 7 条 experimental 只完成说话人和音频确认，日文文本未独立逐字复核。全部 23 条使用 Demucs 人声轨去伴奏，并由用户完成 A/B 确认。它们可以作为训练链路候选，但数量仍远低于可微调规模，且尚未生成正式 splits，因此 `dataset_release_ready=false`。
+这 15 条 formal 候选满足：说话人已确认、人工确认日文文本、音频抽听可用、无其他角色重叠；`e04_id0192` 在复核中发现伴奏残留，已排除。新增的 7 条 experimental 只完成说话人和音频确认，日文文本未独立逐字复核。全部 22 条使用 Demucs 人声轨去伴奏，并由用户完成 A/B 确认。它们可以作为训练链路候选，但数量仍远低于可微调规模，且尚未生成正式 splits，因此 `dataset_release_ready=false`。
 
 ## 4. 为什么暂不发布
 
 - `dataset/metadata.csv`、`metadata_tts.csv`、`splits/*.csv` 仍为空模板。
-- 只有 16 条 / 41.03 秒是完整 formal 候选；另有 7 条 / 30.24 秒只是 experimental 扩展。
+- 只有 15 条 / 37.13 秒是完整 formal 候选；另有 7 条 / 30.24 秒只是 experimental 扩展。
 - 数据只覆盖 4 个来源集，无法形成合理的 train/val/test；暂不发布正式数据集。
 - 其余条目的文本、音频或说话人条件未全部满足，未进入公开预览。
 - 角色语音片段仍受原作品、动画制作方和声优权利约束，发布前必须满足
