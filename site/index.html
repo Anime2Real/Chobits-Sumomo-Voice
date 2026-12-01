@@ -117,8 +117,8 @@
     line-height: 1.15; letter-spacing: -.01em; font-weight: 720;
   }
   h1 small { color: var(--dim); font-weight: 450; font-size: .42em; letter-spacing: .04em; }
-  .sub { margin: 0; color: var(--muted); max-width: 800px; }
-  .sub a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-border); }
+  .sub { margin: 0; color: var(--muted); max-width: 860px; text-wrap: balance; }
+  .sub a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-border); white-space: nowrap; }
   .stats {
     display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 20px;
     padding: 15px 20px; border: 1px solid var(--line); border-radius: 14px;
@@ -203,7 +203,7 @@
   .clip.is-current.is-playing .row-play .icon-play { display: none; }
   .clip.is-current.is-playing .row-play .icon-pause { display: block; }
   .body { flex: 1; min-width: 0; }
-  .topline { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .topline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
   .num {
     flex: none; color: var(--dim); font-size: 11.5px; font-weight: 650;
     font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -219,6 +219,7 @@
   .badge.formal { color: var(--formal); background: var(--formal-soft); }
   .badge.exp { color: var(--exp); background: var(--exp-soft); }
   .dur { flex: none; color: var(--dim); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .time { flex: none; color: var(--dim); font-size: 11px; font-variant-numeric: tabular-nums; }
   .file {
     margin-left: auto; min-width: 0; color: var(--dim); font-size: 11px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -286,13 +287,12 @@
   }
   .player-info { min-width: 0; }
   .player-kicker { color: var(--accent); font-size: 10.5px; font-weight: 650; letter-spacing: .1em; }
-  .player-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; margin-top: 1px; }
   .player-title {
-    flex: 1; min-width: 0; color: var(--text); font-size: 13.5px; font-weight: 600;
+    min-width: 0; margin-top: 1px; color: var(--text); font-size: 13.5px; font-weight: 600;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .seg.rate { padding: 2px; border-radius: 8px; flex: none; }
-  .seg.rate button { padding: 3px 6px; font-size: 11px; border-radius: 5px; }
+  .seg.rate button { padding: 5px 7px; font-size: 11px; border-radius: 5px; }
   .player-text {
     color: var(--muted); font-size: 12px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -327,7 +327,6 @@
     .pager-nav { width: 100%; }
     .player-inner { grid-template-columns: 1fr; gap: 6px; padding: 8px 0; }
     .player-text, .player-zh { display: none; }
-    .player-title-row { flex-wrap: wrap; }
     .player-actions { justify-content: flex-end; }
     body { padding-bottom: 172px; }
   }
@@ -345,7 +344,7 @@
       </button>
     </div>
     <h1>すもも 语音试听 <small>Sumomo Voice</small></h1>
-    <p class="sub">公开预览 v1.1 的全部 22 条音频，67.37 秒。全部使用 Demucs 去伴奏训练版，quality B。数据来自 <a href="https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice" target="_blank" rel="noreferrer">Hugging Face 数据集</a>。</p>
+    <p class="sub">公开预览 v1.1 · 22 条音频 / 67.37 秒，全部为 Demucs 去伴奏训练版（quality B）。数据来自 <a href="https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice" target="_blank" rel="noreferrer">Hugging Face 数据集</a>。</p>
     <div class="stats"><div class="stat"><b>22</b><span>条片段</span></div><div class="dot"></div><div class="stat"><b>67.37s</b><span>总时长</span></div><div class="dot"></div><div class="stat"><b>15</b><span>条正式 / 37.13s</span></div><div class="dot"></div><div class="stat"><b>7</b><span>条实验 / 30.24s</span></div><div class="dot"></div><div class="stat"><b>4</b><span>个来源集</span></div></div>
   </header>
 
@@ -407,13 +406,7 @@
   <div class="player-inner">
     <div class="player-info">
       <div class="player-kicker" id="nowKicker">SUMOMO VOICE · v1.1</div>
-      <div class="player-title-row">
-        <span class="player-title" id="nowTitle">选择一条片段开始试听</span>
-        <div class="seg rate" id="rateToggle" role="group" aria-label="采样率">
-          <button data-rate="16" class="on">16k</button>
-          <button data-rate="32">32k</button>
-        </div>
-      </div>
+      <div class="player-title" id="nowTitle">选择一条片段开始试听</div>
       <div class="player-text" id="nowText">点击列表里的播放按钮，或使用连续播放 / 随机播放。</div>
       <div class="player-zh" id="nowZh" hidden></div>
     </div>
@@ -421,6 +414,10 @@
       <audio id="audio" controls preload="none" aria-label="当前片段音频"></audio>
     </div>
     <div class="player-actions">
+      <div class="seg rate" id="rateToggle" role="group" aria-label="采样率">
+          <button data-rate="16" class="on">16k</button>
+          <button data-rate="32">32k</button>
+        </div>
       <button id="prevBtn" type="button" aria-label="上一段">上一段</button>
       <button id="nextBtn" type="button" aria-label="下一段">下一段</button>
       <button id="retryBtn" class="retry" type="button" hidden>重试</button>
@@ -442,6 +439,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/id0016.wav",
     "file32": "audio_32k/id0016.wav"
   },
@@ -457,6 +455,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/id0090.wav",
     "file32": "audio_32k/id0090.wav"
   },
@@ -472,6 +471,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e09_id0125.wav",
     "file32": "audio_32k/e09_id0125.wav"
   },
@@ -487,6 +487,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e09_id0126.wav",
     "file32": "audio_32k/e09_id0126.wav"
   },
@@ -502,6 +503,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e09_id0135.wav",
     "file32": "audio_32k/e09_id0135.wav"
   },
@@ -517,6 +519,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/rep_id0190.wav",
     "file32": "audio_32k/rep_id0190.wav"
   },
@@ -532,6 +535,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/id0013.wav",
     "file32": "audio_32k/id0013.wav"
   },
@@ -547,6 +551,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/id0234.wav",
     "file32": "audio_32k/id0234.wav"
   },
@@ -562,6 +567,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e04_id0248.wav",
     "file32": "audio_32k/e04_id0248.wav"
   },
@@ -577,6 +583,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e04_id0173.wav",
     "file32": "audio_32k/e04_id0173.wav"
   },
@@ -592,6 +599,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e04_id0156.wav",
     "file32": "audio_32k/e04_id0156.wav"
   },
@@ -607,6 +615,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e04_id0224.wav",
     "file32": "audio_32k/e04_id0224.wav"
   },
@@ -622,6 +631,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e04_id0177.wav",
     "file32": "audio_32k/e04_id0177.wav"
   },
@@ -637,6 +647,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e04_id0139.wav",
     "file32": "audio_32k/e04_id0139.wav"
   },
@@ -652,6 +663,7 @@ const CLIPS = [
     "tierLabel": "正式",
     "statusWarn": "",
     "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e01_id0104.wav",
     "file32": "audio_32k/e01_id0104.wav"
   },
@@ -667,6 +679,7 @@ const CLIPS = [
     "tierLabel": "实验",
     "statusWarn": "文本沿用旧结果，尚未独立逐字复核",
     "status": "说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e08_5_bc_id0008.wav",
     "file32": "audio_32k/e08_5_bc_id0008.wav"
   },
@@ -682,6 +695,7 @@ const CLIPS = [
     "tierLabel": "实验",
     "statusWarn": "文本沿用旧结果，尚未独立逐字复核",
     "status": "说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e08_5_bc_id0009_id0010.wav",
     "file32": "audio_32k/e08_5_bc_id0009_id0010.wav"
   },
@@ -697,6 +711,7 @@ const CLIPS = [
     "tierLabel": "实验",
     "statusWarn": "文本沿用旧结果，尚未独立逐字复核",
     "status": "说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e08_5_bc_id0182.wav",
     "file32": "audio_32k/e08_5_bc_id0182.wav"
   },
@@ -712,6 +727,7 @@ const CLIPS = [
     "tierLabel": "实验",
     "statusWarn": "文本沿用旧结果，尚未独立逐字复核",
     "status": "说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/e08_5_bc_id0183.wav",
     "file32": "audio_32k/e08_5_bc_id0183.wav"
   },
@@ -727,6 +743,7 @@ const CLIPS = [
     "tierLabel": "实验",
     "statusWarn": "文本沿用旧结果，尚未独立逐字复核",
     "status": "说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/rep_id0023.wav",
     "file32": "audio_32k/rep_id0023.wav"
   },
@@ -742,6 +759,7 @@ const CLIPS = [
     "tierLabel": "实验",
     "statusWarn": "文本沿用旧结果，尚未独立逐字复核",
     "status": "说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/rep_id0024.wav",
     "file32": "audio_32k/rep_id0024.wav"
   },
@@ -757,6 +775,7 @@ const CLIPS = [
     "tierLabel": "实验",
     "statusWarn": "文本沿用旧结果，尚未独立逐字复核",
     "status": "说话人已确认 · 去伴奏 A/B 确认",
+    "timeLabel": "",
     "file16": "audio/rep_id0192.wav",
     "file32": "audio_32k/rep_id0192.wav"
   }
@@ -975,6 +994,7 @@ function makeCard(c) {
         <span class="ep">${esc(c.epLabel)}</span>
         ${tier}
         <span class="dur">${c.dur.toFixed(2)} s</span>
+        ${c.timeLabel ? `<span class="time">集内 ${esc(c.timeLabel)}</span>` : ""}
         <a class="file" href="${esc(srcFor(c))}" target="_blank" rel="noreferrer" title="${esc(relFor(c))}">${esc(relFor(c))}</a>
       </div>
       <p class="ja" lang="ja" title="${esc(c.text)}">${esc(c.text)}</p>
