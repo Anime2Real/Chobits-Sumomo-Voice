@@ -5,7 +5,6 @@ audio/e09_id0125.wav,接続中 接続中,连接中，连接中。,sumomo,e09,e09
 audio/e09_id0126.wav,検索、ヒットします!,搜索命中。,sumomo,e09,e09,1.38,B,false,true,false,T2_recut,true,human_text_confirmed,cleaned_ok
 audio/e09_id0135.wav,ダウンロード終わりました,下载完成了。,sumomo,e09,e09,1.2,B,false,true,false,T2_recut,true,human_text_confirmed,cleaned_ok
 audio/rep_id0190.wav,それではナビゲーションを開始します,那么，开始导航。,sumomo,e04,e04,2.18,B,false,true,false,T2_recut,true,human_text_confirmed,cleaned_ok
-audio/e04_id0192.wav,だからそのまま食べ物じゃないです,哇，所以说那本来就不是食物啊！,sumomo,e04,e04,3.9,B,false,true,false,T2_speaker_only,true,human_text_confirmed,cleaned_ok
 audio/id0013.wav,削除推奨データを検索しますか,要搜索建议删除的数据吗？,sumomo,e08_5,e08_5,2.73,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
 audio/id0234.wav,のぞき部屋への道順と パソコンの充電の方法です,这是通往“窥视房间”的路线，以及给电脑充电的方法。,sumomo,e08_5,e08_5,4.14,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
 audio/e04_id0248.wav,買います買います買います買います,买、买、买、买。,sumomo,e04,e04,3.86,B,false,true,false,T2_cleaned,true,human_text_confirmed,cleaned_ok
