@@ -18,32 +18,34 @@
 
 > ⚠️ **注意**：原始动画音频的权利归其权利方所有。本数据集仅供学习、研究和非商用同人演示使用，禁止商业使用、冒充声优或宣称获得官方授权。
 
-> 🧪 **状态（2026-12-01）**：**v1.1 冻结版**，共 **22 条 / 67.37 秒**：**15 条正式 clip-level candidates + 7 条 experimental 扩展**，全部为 Demucs 去伴奏训练版；`e04_id0192` 因伴奏残留已排除。它不是完整剧集数据集，没有 train/val/test；仓库不包含音频，正式 `dataset/` 仍为空。详见 [`docs/hugging-face.md`](docs/hugging-face.md)。
+> 🧪 **状态（2026-12-03）**：**v1.2 新增版**，Hugging Face 共 **72 条 / 185.19 秒**：v1.1 的 22 条（15 正式 + 7 experimental）+ v1.2 新增 50 条（24 候选 + 26 复查；文本 43 高置信 / 6 需试听 / 1 存疑）。仓库正式 `dataset/` 收录 v1.2 新增 50 条，含 train/val/test（42/3/5）；HF 仍为预览，不含 splits。`e04_id0192` 因伴奏残留已在 v1.1 排除。详见 [`docs/hugging-face.md`](docs/hugging-face.md)。
 
-> **在线试听**：[anime2real.github.io/Chobits-Sumomo-Voice](https://anime2real.github.io/Chobits-Sumomo-Voice/) · 全部 22 条音频，支持亮/暗主题、搜索筛选、排序、随机/连续播放与固定播放器；音频仍从 Hugging Face 加载，不随仓库分发。
+> **在线试听**：[anime2real.github.io/Chobits-Sumomo-Voice](https://anime2real.github.io/Chobits-Sumomo-Voice/) · 全部 72 条音频，支持亮/暗主题、搜索筛选、排序、随机/连续播放与固定播放器；音频仍从 Hugging Face 加载，不随仓库分发。
 
 《人形电脑天使心》(Chobits) 中 **丝茉茉 (Sumomo / すもも)** 角色的语音数据集，可用于日语 TTS、语音克隆和小规模评测。
 
-本预览从《Chobits》TV 动画第 1、4、9 话及第 8.5 话特典中提取 Sumomo 语音，经过人声分离、日语转写、双 ASR 交叉校验、两轮人工校对、说话人筛选、边界重切和音频抽听。
+本预览从《Chobits》TV 动画第 1、4、7、9、12、16、17、20、21、22 话及第 8.5 话特典中提取 Sumomo 语音，经过人声分离、日语转写、双 ASR 交叉校验、人工校对、说话人筛选、边界重切、二次去伴奏和音频抽听。
 
 ## 📊 数据统计
 
 | 项目 | 数值 |
 | --- | --- |
-| 片段数量 | 22 条（15 条 formal + 7 条 experimental） |
-| 总时长 | 约 67.37 秒 |
-| formal clip-level candidates | 15 条 / 37.13 秒 |
-| experimental extension | 7 条 / 30.24 秒 |
-| 本地原始混音（不发布，含已排除片段） | 7 条 / 15.36 秒 |
-| Demucs 去伴奏训练片段 | 22 条 / 67.37 秒 |
-| 质量分布 | B 22 条 |
+| 片段数量 | 72 条（58 条 formal_training_eligible + 14 条复查/实验） |
+| 总时长 | 185.19 秒 |
+| v1.1 冻结片段 | 22 条 / 67.37 秒（15 formal + 7 experimental） |
+| v1.2 新增片段 | 50 条 / 117.82 秒（24 candidate + 26 review） |
+| v1.2 文本状态 | 43 高置信 / 6 需试听 / 1 存疑 |
+| formal_training_eligible | 58 条 / 141.83 秒 |
+| 复查/实验 | 14 条 / 43.36 秒 |
+| Demucs/MDX 去伴奏训练片段 | 72 条 / 185.19 秒 |
+| 质量分布 | B 72 条 |
 | 采样率 | 16 kHz mono PCM16；另附 32 kHz 版本 |
-| 语言 | 日语音频与转写；中文翻译 |
-| 覆盖范围 | 4 个来源集（e01、e04、e08_5、e09） |
-| 切分 | 无 train/val/test；当前为预览 |
-| 正式数据集 | 0 条 |
+| 语言 | 日语音频与转写；中文翻译（v1.2 新增暂无中文） |
+| 覆盖范围 | 11 个来源集（e01、e04、e07、e08_5、e09、e12、e16、e17、e20、e21、e22） |
+| 切分 | 仓库 v1.2 新增 50 条有 train/val/test（42/3/5）；HF 预览无 splits |
+| 正式数据集 | 仓库 50 条（v1.2 新增）；HF 72 条 |
 
-> 公开的 22 条训练音频全部使用 Demucs 人声轨去伴奏，并由用户完成 A/B 确认。原始混音只保留在本地用于溯源，不随 HF 分发；因经过分离处理，quality 统一保守标为 B。7 条 experimental 的日文文本沿用此前结果，尚未独立逐字复核。`e04_id0192` 在复核中发现仍有可闻伴奏残留，已从 v1.1 排除。
+> v1.2 新增 50 条全部经人工试听确认可用；其中 43 条文本高置信、6 条需试听、1 条存疑，9 条做过边界二次裁剪，10 条残留伴奏估计 ≥8%。全部音频使用 Demucs/MDX 去伴奏训练版，quality 统一标为 B。v1.1 的 22 条保留原有 15 formal + 7 experimental；`e04_id0192` 因可闻伴奏残留已在 v1.1 排除。
 
 ## 🗂 数据集结构
 
@@ -67,9 +69,9 @@ Chobits-Sumomo-Voice/
 
 > 📦 音频文件不随 GitHub 仓库分发。请从 [Hugging Face 数据集页](https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice) 下载。
 
-- **标注格式**：`metadata.csv` 同时包含 `file_name`、`transcript_ja`、`translation_zh`、`speaker`、`duration_s`、`quality`、`background_removed` 和 `audio_variant`。
+- **标注格式**：`metadata.csv` 同时包含 `file_name`、`transcript_ja`、`translation_zh`、`speaker`、`duration_s`、`quality`、`background_removed`、`tier`、`formal_training_eligible`、`text_status` 和 `audio_review`。
 - **命名规则**：`entry_id` 保留原集数和切分来源；音频文件名与 entry_id 一一对应，便于回溯。
-- **训练选择**：需要无背景乐版本时筛选 `audio_variant=demucs_cleaned`；需要原始混音时筛选 `audio_variant=original_mix`。
+- **训练选择**：优先筛选 `formal_training_eligible=true`；v1.2 的文本置信度和边界处理记录在 `text_status` / `audio_review`。
 
 ## 💻 使用方法
 
@@ -105,18 +107,19 @@ for row in rows:
 4. **双 ASR 交叉校验**：比较两套模型的转写，筛出需要人工确认的条目。
 5. **说话人筛选**：ECAPA-TDNN 声纹排序 + 人工复听，只保留 Sumomo。
 6. **人工校对**：日语母语者核对文本；中文只用于辅助理解。
-7. **音频处理**：边界重切、能量谷修剪、去伴奏 A/B 抽听。
-8. **导出**：统一采样率、生成 metadata、计算哈希并上传 Hugging Face。
+7. **音频处理**：边界重切、能量谷修剪、Demucs/MDX 二次去伴奏择优、A/B 抽听。
+8. **文本与质检**：双 ASR 差异比对、AI 上下文校正、人工确认；生成 metadata、splits、计算哈希并上传 Hugging Face。
 
 ## ✅ 质量说明
 
-- 15 条为正式候选：说话人已确认、日文文本经人工校对、音频经过抽听。
-- 7 条为 experimental 扩展：说话人和去伴奏音频已经人工确认，但日文文本沿用此前结果，仍标记为未独立逐字复核；不应当作正式文本训练数据。
-- 全部 22 条训练音频都已使用 Demucs 人声轨去伴奏，并完成原始音轨与 cleaned 版的 A/B 确认。
+- v1.1 的 15 条 formal：说话人已确认、日文文本经人工校对、音频经过抽听。
+- v1.1 的 7 条 experimental：说话人和去伴奏音频已确认，但日文文本沿用此前结果，未独立逐字复核。
+- v1.2 新增 50 条：全部人工试听确认可用；文本 43 高置信 / 6 需试听 / 1 存疑；9 条做过边界二次裁剪，10 条残留伴奏估计 ≥8%。
+- v1.2 新增音频使用 Demucs + MDX 二次分离择优，并做滑窗声纹首尾重切；quality 统一标为 B。
 - `e01_id0104` 原本自动标记为 `cleaned_hold`，用户人工确认 `cleaned_ok`；该覆盖记录保留在 metadata。
 - `e04_id0192` 因 cleaned 版仍可听到背景伴奏，已从 v1.1 移除；原始混音仅保存在本地历史，不再分发。
 - 去伴奏可能留下轻微处理痕迹，因此 quality 统一标为 B；原始混音仅保留本地，不发布到 HF。
-- 当前数据量远低于完整数据集的 10–30 分钟目标，只适合管线验证、小规模实验和定性演示。
+- 当前 185.19 秒仍低于完整数据集的 10–30 分钟目标，只适合管线验证、小规模实验和定性演示。
 
 ## 🧪 仓库开发
 
@@ -157,7 +160,7 @@ Chobits-Sumomo-Voice/
 ├── LICENSE / LICENSE-CODE
 ├── VOICE-TERMS.md / COMMERCIAL.md
 ├── ASSETS.md / NOTICE
-├── dataset/                  # 正式数据集结构与规则（当前为空）
+├── dataset/                  # v1.2 新增 50 条正式表、splits；音频本地不入库
 ├── pipeline/                 # 抽轨、切片、构建、数据集卡
 ├── annotations/              # 人工标注规则与示例
 ├── tools/validate.py
@@ -213,6 +216,7 @@ V0 的详细步骤见 [`docs/extraction.md`](docs/extraction.md)、[`docs/annota
 
 | 日期 | 版本 | 内容 |
 |---|---|---|
+| 2026-12-03 | v1.2 | 新增 50 条人工确认片段：HF 共 72 条 / 185.19 秒；仓库正式 dataset 收录新增 50 条（train 42 / val 3 / test 5） |
 | 2026-12-01 | v1.1 | 排除 e04_id0192（伴奏残留不可接受）：22 条 / 67.37 秒；15 formal + 7 experimental |
 | 2026-12-01 | v1.0 | 版本号提升到 1.0：冻结 23 条 / 71.27 秒；数据内容与 HF v0.4-preview 相同 |
 | 2026-11-30 | v0.9 | 新增 7 条 experimental 扩展至 23 条；全部使用去伴奏训练版 |

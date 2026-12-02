@@ -1,1 +1,51 @@
 clip_id,episode,start_ms,end_ms,duration_ms,transcript,transcript_zh,transcript_en,language,emotion,quality,overlap,speaker,source,notes
+sumomo_e07_00673.21s,e07,673210,675380,2170,じゃあ、私、事務所の方にいますね。,,,ja,other,B,true,sumomo,tv-e07,v1.1 新增；text=high；residual=0.6%；edge=not_trimmed；补标点；原文基本正确；边界复核：末段 ECAPA 低但 ResNet 中高、F0 接近；疑为尾音，未裁
+sumomo_e07_00858.36s,e07,858360,859920,1560,国分寺みのる様から。,,,ja,other,B,true,sumomo,tv-e07,v1.1 新增；text=medium；residual=0.1%；edge=not_trimmed；国分寺みのる；句尾可能为「からです」，按音频长度保留「から」；边界复核：末段 ECAPA 低但 ResNet 高、F0 接近；未裁
+sumomo_e07_00983.20s,e07,983200,986110,2910,はい！再生します！,,,ja,other,B,false,sumomo,tv-e07,v1.1 新增；text=high；residual=3.4%；edge=none；标点
+sumomo_e07_01036.19s,e07,1036190,1039670,3480,まずここを直進！3メートル先を左折！,,,ja,other,B,false,sumomo,tv-e07,v1.1 新增；text=high；residual=0.2%；edge=none；标点
+sumomo_e07_01059.40s,e07,1059400,1062660,3260,そのまま直進でーす。次の角、右でーす。,,,ja,other,B,true,sumomo,tv-e07,v1.1 新增；text=medium；residual=1.0%；edge=trimmed；「着信」→「直進」、「ラジオ」→「角」；Fun-ASR 支持直進+次の角右；结尾低双模型相似度 + RMS 高，疑为另一角色；已裁 0.35s
+sumomo_e09_00532.31s,e09,532310,533780,1470,検索、ヒットしました。,,,ja,other,B,true,sumomo,tv-e09,v1.1 新增；text=high；residual=0.4%；edge=trimmed；补标点；结尾紧接新保台词，末段低相似度；已裁 0.20s
+sumomo_e09_00604.36s,e09,604360,606640,2280,ナビゲーション、実行します！,,,ja,other,B,true,sumomo,tv-e09,v1.1 新增；text=medium；residual=0.3%；edge=not_trimmed；「ナウンローの患者」按语境改为「ナビゲーション」，保留原句尾「実行します」；需试听确认；边界复核：双模型中等，末段 RMS 低；未裁
+sumomo_e12_00518.50s,e12,518500,519700,1200,しょうがねえなあ。,,,ja,other,B,false,sumomo,tv-e12,v1.1 新增；text=low；residual=-7.0%；edge=none；疑似新保/人类角色台词；若确认不是丝茉茉建议排除
+sumomo_e12_00569.66s,e12,569660,570360,700,お待たせします。,,,ja,other,B,true,sumomo,tv-e12,v1.1 新增；text=medium；residual=11.5%；edge=none；也可能为「お待たせしました」，按音频长度保留原句
+sumomo_e12_00752.92s,e12,752920,754820,1900,説明書はしっかり読みましょう！,,,ja,other,B,true,sumomo,tv-e12,v1.1 新增；text=high；residual=8.0%；edge=none；标点
+sumomo_e12_00767.27s,e12,767270,772070,4800,それで、いきなり一人で冒険なんて、無茶です、無謀です、おばかさんです。,,,ja,other,B,true,sumomo,tv-e12,v1.1 新增；text=high；residual=10.9%；edge=trimmed；补标点；结尾 RMS 高且紧接「うるさい!」；已裁 0.30s
+sumomo_e12_00840.77s,e12,840770,843620,2850,ゲーム終了。お疲れ様でした。,,,ja,other,B,true,sumomo,tv-e12,v1.1 新增；text=high；residual=0.0%；edge=trimmed；补标点；Fun-ASR 前缀误识别；结尾紧接 Chii 台词，F0 偏低；已裁 0.20s
+sumomo_e16_00109.21s,e16,109210,110970,1760,あ！後ろにもおかず発見！,,,ja,other,B,false,sumomo,tv-e16,v1.1 新增；text=high；residual=0.3%；edge=none；补标点
+sumomo_e16_00120.90s,e16,120900,123900,3000,いつもこれくらいの時間なのですね。,,,ja,other,B,false,sumomo,tv-e16,v1.1 新增；text=high；residual=0.1%；edge=none；补标点
+sumomo_e16_00212.28s,e16,212280,215240,2960,わっ、電話でーす、電話でーす！,,,ja,other,B,false,sumomo,tv-e16,v1.1 新增；text=high；residual=0.1%；edge=none；补标点；Fun-ASR 只识别出「うわ」
+sumomo_e16_00359.84s,e16,359840,360800,960,いってみよう！,,,ja,other,B,false,sumomo,tv-e16,v1.1 新增；text=high；residual=0.2%；edge=none；补标点
+sumomo_e16_00545.63s,e16,545630,547480,1850,踏んだり蹴ったりです！,,,ja,other,B,false,sumomo,tv-e16,v1.1 新增；text=high；residual=1.1%；edge=none；补标点
+sumomo_e16_00553.08s,e16,553080,555280,2200,ちーさんのバイトの時間でーす！,,,ja,other,B,false,sumomo,tv-e16,v1.1 新增；text=high；residual=0.0%；edge=none；补标点
+sumomo_e16_00756.64s,e16,756640,757860,1220,何に使うんですか？,,,ja,other,B,false,sumomo,tv-e16,v1.1 新增；text=medium；residual=0.5%；edge=none；口语补「ん」；原文「何に使うですか」
+sumomo_e16_00776.05s,e16,776050,786080,10030,警告、警告。ガスが充満してますです。早く換気してください。,,,ja,other,B,false,sumomo,tv-e16,v1.1 新增；text=high；residual=0.1%；edge=none；保留角色语尾「してますです」
+sumomo_e16_00826.12s,e16,826120,827910,1790,これを買いに行きましょう。,,,ja,other,B,true,sumomo,tv-e16,v1.1 新增；text=high；residual=0.2%；edge=not_trimmed；补标点；边界复核：末段 ECAPA 低但 ResNet 高，疑为尾音；未裁
+sumomo_e17_00133.31s,e17,133310,135560,2250,今日も元気におめざ体操、いってみよう！,,,ja,other,B,true,sumomo,tv-e17,v1.1 新增；text=high；residual=0.0%；edge=trimmed；「おめざ体操」为正确专名；开头紧接前一句「おはようございます」尾音；已裁 0.20s
+sumomo_e17_00136.66s,e17,136660,138060,1400,はい、まずは腕の運動から！,,,ja,other,B,true,sumomo,tv-e17,v1.1 新增；text=high；residual=5.7%；edge=not_trimmed；补标点；边界复核：双模型中高；未裁
+sumomo_e17_00251.18s,e17,251180,252880,1700,では参りましょう。,,,ja,other,B,false,sumomo,tv-e17,v1.1 新增；text=high；residual=0.0%；edge=none；补标点
+sumomo_e17_00598.80s,e17,598800,599800,1000,お邪魔しますです。,,,ja,other,B,true,sumomo,tv-e17,v1.1 新增；text=high；residual=0.1%；edge=not_trimmed；保留角色语尾「です」；边界复核：开头 0.4s 接近静音（RMS 0.09），非他人；未裁
+sumomo_e17_00892.48s,e17,892480,895380,2900,今日も元気におめざ体操を行ってみよう！,,,ja,other,B,true,sumomo,tv-e17,v1.1 新增；text=medium；residual=0.0%；edge=not_trimmed；「お目立たせいさ」→「おめざ体操」；句尾「行って/いって」需试听；边界复核：双模型中等/高；未裁
+sumomo_e17_01143.30s,e17,1143300,1145700,2400,現在、パブリックモードになってますが。,,,ja,other,B,false,sumomo,tv-e17,v1.1 新增；text=high；residual=3.5%；edge=none；パプリック→パブリック
+sumomo_e17_01154.92s,e17,1154920,1157520,2600,では、パスワードを入力してください。,,,ja,other,B,false,sumomo,tv-e17,v1.1 新增；text=high；residual=3.4%；edge=none；补标点
+sumomo_e17_01163.37s,e17,1163370,1165700,2330,そのパスワードは受け付けられません。,,,ja,other,B,true,sumomo,tv-e17,v1.1 新增；text=high；residual=10.8%；edge=none；补标点
+sumomo_e17_01170.73s,e17,1170730,1173980,3250,他人に分かりやすい情報をパスワードにすることは,,,ja,other,B,true,sumomo,tv-e17,v1.1 新增；text=high；residual=8.7%；edge=none；句尾为未完句，保留无标点
+sumomo_e17_01173.98s,e17,1173980,1175520,1540,おすすめできませんです。,,,ja,other,B,true,sumomo,tv-e17,v1.1 新增；text=high；residual=8.8%；edge=not_trimmed；表记统一；边界复核：开头是上一句丝茉茉尾音，末段 ResNet 高；未裁
+sumomo_e17_01198.46s,e17,1198460,1200460,2000,音声確認！音声確認！,,,ja,other,B,false,sumomo,tv-e17,v1.1 新增；text=high；residual=0.1%；edge=none；Fun-ASR 误识别；按 Whisper
+sumomo_e17_01200.86s,e17,1200860,1203460,2600,ひらがなですか？カタカナですか？,,,ja,other,B,false,sumomo,tv-e17,v1.1 新增；text=high；residual=6.9%；edge=none；补标点
+sumomo_e17_01204.46s,e17,1204460,1207390,2930,全て同じ文字にするのはおすすめできません！,,,ja,other,B,true,sumomo,tv-e17,v1.1 新增；text=high；residual=14.1%；edge=none；补标点
+sumomo_e17_01207.96s,e17,1207960,1213440,5480,ひらがな、カタカナ、英数字などを混ぜて使用することをおすすめしますです！,,,ja,other,B,true,sumomo,tv-e17,v1.1 新增；text=high；residual=9.5%；edge=none；保留角色语尾
+sumomo_e20_00183.38s,e20,183380,186680,3300,国分寺様から電話です。,,,ja,other,B,false,sumomo,tv-e20,v1.1 新增；text=high；residual=0.0%；edge=none；「北文字」→「国分寺」；Fun-ASR 支持
+sumomo_e20_00218.09s,e20,218090,221880,3790,圧縮ファイル、解凍しまーす！,,,ja,other,B,true,sumomo,tv-e20,v1.1 新增；text=high；residual=0.0%；edge=trimmed；「解答」→「解凍」；开头双模型极低 + F0 202Hz，疑为新保；已裁 0.45s
+sumomo_e20_01212.42s,e20,1212420,1214500,2080,一文字ずつおっしゃってください。,,,ja,other,B,false,sumomo,tv-e20,v1.1 新增；text=high；residual=0.8%；edge=none；补标点
+sumomo_e20_01222.90s,e20,1222900,1225800,2900,誰か聞いてるかもしれないです。注意です。,,,ja,other,B,false,sumomo,tv-e20,v1.1 新增；text=high；residual=7.3%；edge=none；原文基本正确
+sumomo_e21_00208.20s,e21,208200,210560,2360,あい、スモモは16センチです。,,,ja,other,B,false,sumomo,tv-e21,v1.1 新增；text=high；residual=0.4%；edge=none；补标点
+sumomo_e21_00275.02s,e21,275020,276120,1100,知ってます。,,,ja,other,B,true,sumomo,tv-e21,v1.1 新增；text=high；residual=0.1%；edge=trimmed；补标点；开头低双模型 + 高 RMS，前句结束点与开头重合；已裁 0.50s
+sumomo_e21_00281.56s,e21,281560,283800,2240,国分寺みのる様のお家です。,,,ja,other,B,true,sumomo,tv-e21,v1.1 新增；text=high；residual=4.9%；edge=not_trimmed；国分寺みのる；边界复核：双模型/F0 接近；未裁
+sumomo_e22_00579.04s,e22,579040,580840,1800,留守番電話に切り替わりまーす！,,,ja,other,B,true,sumomo,tv-e22,v1.1 新增；text=high；residual=8.5%；edge=trimmed；补标点；结尾紧接「んー」，ECAPA 极低；已裁 0.20s
+sumomo_e22_00591.54s,e22,591540,592500,960,拍手は？,,,ja,other,B,false,sumomo,tv-e22,v1.1 新增；text=high；residual=0.1%；edge=none；上下文下一句「拍手です」支持
+sumomo_e22_00593.40s,e22,593400,594530,1130,拍手です！,,,ja,other,B,false,sumomo,tv-e22,v1.1 新增；text=high；residual=0.1%；edge=none；补标点
+sumomo_e22_00594.73s,e22,594730,596440,1710,今もお仕事したです！,,,ja,other,B,false,sumomo,tv-e22,v1.1 新增；text=high；residual=0.1%；edge=none；保留角色语尾「したです」
+sumomo_e22_00612.90s,e22,612900,614160,1260,おかえりです！,,,ja,other,B,false,sumomo,tv-e22,v1.1 新增；text=high；residual=3.3%；edge=none；补标点
+sumomo_e22_00798.66s,e22,798660,799420,760,2件です。,,,ja,other,B,true,sumomo,tv-e22,v1.1 新增；text=high；residual=16.4%；edge=none；补标点
+sumomo_e22_00826.67s,e22,826670,828520,1850,1件目、再生しますです。,,,ja,other,B,false,sumomo,tv-e22,v1.1 新增；text=high；residual=2.1%；edge=none；数字统一 + 角色语尾
+sumomo_e22_00854.91s,e22,854910,856760,1850,2件目、再生します。,,,ja,other,B,true,sumomo,tv-e22,v1.1 新增；text=high；residual=0.0%；edge=trimmed；补标点；开头双模型极低，紧接前一句人类台词；已裁 0.45s

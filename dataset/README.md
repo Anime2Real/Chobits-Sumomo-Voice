@@ -1,8 +1,8 @@
 # Dataset — Sumomo 语音数据集
 
-- 版本：v1.1
-- 日期：2026-12-01
-- 状态：**仓库内正式数据集仍为 schema；HF 公开 v1.1 冻结 22 条（15 条 formal + 7 条 experimental），全部使用去伴奏训练版；`e04_id0192` 因伴奏残留已排除；音频、标签和构建产物均不入库**
+- 版本：v1.2
+- 日期：2026-12-03
+- 状态：**仓库正式 dataset 收录 v1.2 新增 50 条（train 42 / val 3 / test 5），音频本地不入库；HF v1.2 合并 v1.1 22 条 + 新增 50 条，共 72 条 / 185.19 秒**
 - 上级文档：[README](../README.md) · [VOICE-TERMS.md](../VOICE-TERMS.md) · [metadata schema](../pipeline/metadata_schema.py)
 
 ---
@@ -16,9 +16,9 @@
 ```text
 dataset/
 ├── README.md              # 本文件
-├── metadata.csv           # 完整元数据（当前仅表头）
-├── metadata_tts.csv       # `file|text`，由 build_dataset.py 生成（当前为空）
-├── transcripts.csv        # 全集台词索引（可选，当前仅表头）
+├── metadata.csv           # v1.2 新增 50 条完整元数据
+├── metadata_tts.csv       # `file|text`，v1.2 新增 50 条
+├── transcripts.csv        # v1.2 确认台词索引（50 行，speaker=sumomo）
 ├── splits/
 │   ├── train.csv
 │   ├── val.csv
@@ -93,22 +93,23 @@ dataset/
 
 | 项 | 状态 |
 |---|---|
-| 素材清单 | 未开始 |
-| 音频片段 | 无 |
-| metadata.csv | 仅表头 |
-| metadata_tts.csv | 空 |
-| splits | 仅表头 |
-| transcripts.csv | 仅表头 |
-| DATASET-CARD.md | 模板（0 段） |
+| 素材清单 | 已建立（v1.2 新增 50 条，覆盖 8 集） |
+| 音频片段 | 50 个 16 kHz WAV（本地 `dataset/audio/`，不入库） |
+| metadata.csv | 50 行，schema/音频校验通过 |
+| metadata_tts.csv | 50 行，与 metadata 一致 |
+| splits | train 42 / val 3 / test 5，同集不跨 split |
+| transcripts.csv | 50 行确认台词索引 |
+| DATASET-CARD.md | 已生成（v1.2 新增 50 条） |
 
-本地实验试点（41 条候选 / 113.46 秒，其中 15 条正式候选 + 7 条 experimental 扩展，全部为去伴奏训练版；`e04_id0192` 已排除）不属于本正式数据集，也不随仓库分发；实测口径和限制见 [`../docs/pilot-status.md`](../docs/pilot-status.md)。
+v1.2 新增 50 条来自 TV 第 7、9、12、16、17、20、21、22 话，全部人工试听确认可用；文本 43 高置信 / 6 需试听 / 1 存疑，9 条做过边界二次裁剪，10 条残留伴奏估计 ≥8%。质量与边界明细见 [`../docs/pilot-status.md`](../docs/pilot-status.md) 和本地构建产物 `build/expand/ACCEPTED.md`（不入库）。
 
-22 条去伴奏预览已发布为公开 Hugging Face 数据集，其中 15 条 formal、7 条 experimental；入口和校验记录见 [`../docs/hugging-face.md`](../docs/hugging-face.md)。
+HF v1.2 为 v1.1 的 22 条 + v1.2 新增 50 条，共 72 条 / 185.19 秒；入口、哈希和校验记录见 [`../docs/hugging-face.md`](../docs/hugging-face.md)。
 
 ## 9. 变更记录
 
 | 日期 | 版本 | 内容 |
 |---|---|---|
+| 2026-12-03 | v1.2 | 新增 50 条人工确认片段（24 candidate + 26 review）；仓库正式 dataset 生成 metadata/TTS/splits；HF 合并 72 条 / 185.19 秒 |
 | 2026-12-01 | v1.1 | 排除 e04_id0192（伴奏残留不可接受）；HF 冻结 22 条，15 formal + 7 experimental |
 | 2026-12-01 | v1.0 | 版本号提升到 1.0；HF 冻结 23 条，数据内容与 v0.4-preview 相同 |
 | 2026-11-30 | v0.8 | 新增 7 条 experimental 扩展；HF v0.4 |
