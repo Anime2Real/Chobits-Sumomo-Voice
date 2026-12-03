@@ -101,7 +101,7 @@ dataset/
 | transcripts.csv | 50 行确认台词索引 |
 | DATASET-CARD.md | 已生成（v1.2 新增 50 条） |
 
-v1.2 新增 50 条来自 TV 第 7、9、12、16、17、20、21、22 话，全部人工试听确认可用；文本 43 高置信 / 6 需试听 / 1 存疑，9 条做过边界二次裁剪，10 条残留伴奏估计 ≥8%。质量与边界明细见 [`../docs/pilot-status.md`](../docs/pilot-status.md) 和本地构建产物 `build/expand/ACCEPTED.md`（不入库）。
+v1.2 新增 50 条来自 TV 第 7、9、12、16、17、20、21、22 话，全部人工试听确认可用；文本 43 高置信 / 6 需试听 / 1 存疑，9 条做过边界二次裁剪，5 条残留伴奏估计 ≥8%（按最终裁剪音频重算）。质量与边界明细见 [`../docs/pilot-status.md`](../docs/pilot-status.md) 和本地构建产物 `build/expand/ACCEPTED.md`（不入库）。
 
 HF v1.2 为 v1.1 的 22 条 + v1.2 新增 50 条，共 72 条 / 185.19 秒；入口、哈希和校验记录见 [`../docs/hugging-face.md`](../docs/hugging-face.md)。
 
