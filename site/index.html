@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumomo Voice v1.2 · 试听</title>
-<meta name="description" content="Chobits-Sumomo-Voice v1.2 全部 72 条音频在线试听：58 条正式 + 14 条复查/实验。">
+<meta name="description" content="Chobits-Sumomo-Voice v1.2 全部 72 条正式音频在线试听，均经去伴奏与人工试听；14 条文本待复核。">
 <meta name="theme-color" content="#141218">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ff8fb3'/%3E%3Ccircle cx='24' cy='28' r='4' fill='%23141218'/%3E%3Ccircle cx='40' cy='28' r='4' fill='%23141218'/%3E%3Cpath d='M24 40c5 4 11 4 16 0' stroke='%23141218' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>
@@ -218,6 +218,7 @@
   }
   .badge.formal { color: var(--formal); background: var(--formal-soft); }
   .badge.exp { color: var(--exp); background: var(--exp-soft); }
+  .badge.legacy { color: var(--muted); background: var(--line); }
   .dur { flex: none; color: var(--dim); font-size: 11.5px; font-variant-numeric: tabular-nums; }
   .time { flex: none; color: var(--dim); font-size: 11px; font-variant-numeric: tabular-nums; }
   .file {
@@ -344,8 +345,8 @@
       </button>
     </div>
     <h1>すもも 语音试听 <small>Sumomo Voice</small></h1>
-    <p class="sub">公开预览 v1.2 · 72 条音频 / 185.19 秒，全部为 Demucs/MDX 去伴奏训练版（quality B）。数据来自 <a href="https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice" target="_blank" rel="noreferrer">Hugging Face 数据集</a>。</p>
-    <div class="stats"><div class="stat"><b>72</b><span>条片段</span></div><div class="dot"></div><div class="stat"><b>185.19s</b><span>总时长</span></div><div class="dot"></div><div class="stat"><b>58</b><span>条正式 / 141.83s</span></div><div class="dot"></div><div class="stat"><b>14</b><span>条复查/实验 / 43.36s</span></div><div class="dot"></div><div class="stat"><b>11</b><span>个来源集</span></div></div>
+    <p class="sub">公开预览 v1.2 · 72 条音频 / 185.19 秒，全部为正式训练音频：Demucs/MDX 去伴奏、说话人确认、人工试听（quality B）。转录文本另有状态标注。数据来自 <a href="https://huggingface.co/datasets/chenxin199305/Chobits-Sumomo-Voice" target="_blank" rel="noreferrer">Hugging Face 数据集</a>。</p>
+    <div class="stats"><div class="stat"><b>72</b><span>条正式音频</span></div><div class="dot"></div><div class="stat"><b>185.19s</b><span>总时长</span></div><div class="dot"></div><div class="stat"><b>58</b><span>条文本已确认</span></div><div class="dot"></div><div class="stat"><b>14</b><span>条文本待复核</span></div><div class="dot"></div><div class="stat"><b>11</b><span>个来源集</span></div></div>
   </header>
 
   <section class="controls" aria-label="筛选与播放控制">
@@ -356,12 +357,12 @@
       </label>
       <div class="seg" id="tier" role="group" aria-label="筛选类型">
         <button data-tier="all" class="on">全部</button>
-        <button data-tier="formal">正式</button>
-        <button data-tier="experimental">实验</button>
+        <button data-tier="textok">文本已确认</button>
+        <button data-tier="textpending">文本待处理</button>
       </div>
       <select id="ep" aria-label="按来源集筛选">
         <option value="all">全部集数</option>
-        <option value="e01">第 1 话（3 条）</option><option value="e04">第 4 话（8 条）</option><option value="e08_5">第 8.5 话（8 条）</option><option value="e09">第 9 话（3 条）</option>
+        <option value="e01">第 1 话（3 条）</option><option value="e04">第 4 话（8 条）</option><option value="e07">第 7 话（5 条）</option><option value="e08_5">第 8.5 话（8 条）</option><option value="e09">第 9 话（5 条）</option><option value="e12">第 12 话（5 条）</option><option value="e16">第 16 话（9 条）</option><option value="e17">第 17 话（14 条）</option><option value="e20">第 20 话（4 条）</option><option value="e21">第 21 话（3 条）</option><option value="e22">第 22 话（8 条）</option>
       </select>
       <select id="sort" aria-label="排序">
         <option value="default">默认排序</option>
@@ -372,7 +373,7 @@
       <button class="ctrl-btn" id="randomBtn" type="button">随机播放</button>
     </div>
     <div class="meta-row">
-      <span>符合 <b id="count">22</b> 条</span>
+      <span>符合 <b id="count">72</b> 条</span>
       <span>·</span>
       <span id="metaDetail"></span>
       <span>·</span>
@@ -436,9 +437,10 @@ const CLIPS = [
     "text": "削除推奨データその1",
     "zh": "建议删除的数据 第1项。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/id0016.wav",
     "file32": "audio_32k/id0016.wav"
@@ -452,9 +454,10 @@ const CLIPS = [
     "text": "はいデータが失われるところでした",
     "zh": "是的，数据差点就丢失了。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/id0090.wav",
     "file32": "audio_32k/id0090.wav"
@@ -468,9 +471,10 @@ const CLIPS = [
     "text": "接続中 接続中",
     "zh": "连接中，连接中。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e09_id0125.wav",
     "file32": "audio_32k/e09_id0125.wav"
@@ -484,9 +488,10 @@ const CLIPS = [
     "text": "検索、ヒットします!",
     "zh": "搜索命中。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e09_id0126.wav",
     "file32": "audio_32k/e09_id0126.wav"
@@ -500,9 +505,10 @@ const CLIPS = [
     "text": "ダウンロード終わりました",
     "zh": "下载完成了。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e09_id0135.wav",
     "file32": "audio_32k/e09_id0135.wav"
@@ -516,9 +522,10 @@ const CLIPS = [
     "text": "それではナビゲーションを開始します",
     "zh": "那么，开始导航。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/rep_id0190.wav",
     "file32": "audio_32k/rep_id0190.wav"
@@ -532,9 +539,10 @@ const CLIPS = [
     "text": "削除推奨データを検索しますか",
     "zh": "要搜索建议删除的数据吗？",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/id0013.wav",
     "file32": "audio_32k/id0013.wav"
@@ -548,9 +556,10 @@ const CLIPS = [
     "text": "のぞき部屋への道順と パソコンの充電の方法です",
     "zh": "这是通往“窥视房间”的路线，以及给电脑充电的方法。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/id0234.wav",
     "file32": "audio_32k/id0234.wav"
@@ -564,9 +573,10 @@ const CLIPS = [
     "text": "買います買います買います買います",
     "zh": "买、买、买、买。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e04_id0248.wav",
     "file32": "audio_32k/e04_id0248.wav"
@@ -580,9 +590,10 @@ const CLIPS = [
     "text": "横切るまで待ちましょう",
     "zh": "等到横向穿过去吧。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e04_id0173.wav",
     "file32": "audio_32k/e04_id0173.wav"
@@ -596,9 +607,10 @@ const CLIPS = [
     "text": "12メートル戻って左折してくださーい",
     "zh": "请往回走12米后左转。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e04_id0156.wav",
     "file32": "audio_32k/e04_id0156.wav"
@@ -612,9 +624,10 @@ const CLIPS = [
     "text": "ますます偉いです",
     "zh": "越来越了不起了。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e04_id0224.wav",
     "file32": "audio_32k/e04_id0224.wav"
@@ -628,9 +641,10 @@ const CLIPS = [
     "text": "こっちは目的地でありません",
     "zh": "这边不是目的地。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e04_id0177.wav",
     "file32": "audio_32k/e04_id0177.wav"
@@ -644,9 +658,10 @@ const CLIPS = [
     "text": "これはただの広告です",
     "zh": "这只是广告。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e04_id0139.wav",
     "file32": "audio_32k/e04_id0139.wav"
@@ -660,9 +675,10 @@ const CLIPS = [
     "text": "相撲ですよろしくです",
     "zh": "是相扑，请多关照。",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "文本已人工复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e01_id0104.wav",
     "file32": "audio_32k/e01_id0104.wav"
@@ -675,10 +691,11 @@ const CLIPS = [
     "dur": 4.48,
     "text": "ハードディスクの容量が残り少なくなりましたです",
     "zh": "硬盘容量已经所剩不多了。",
-    "formal": false,
-    "tierLabel": "实验",
-    "statusWarn": "文本沿用旧结果",
-    "status": "文本沿用旧结果，未独立复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "文本沿用旧版本，未独立复核",
+    "textWarn": "旧稿未复核",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e08_5_bc_id0008.wav",
     "file32": "audio_32k/e08_5_bc_id0008.wav"
@@ -691,10 +708,11 @@ const CLIPS = [
     "dur": 8.23,
     "text": "このままですとプログラム実行に支障をきたす恐れがあります使用頻度の低いデータの削除をおすすめしますです",
     "zh": "如果继续这样，可能会影响程序运行。建议删除使用频率较低的数据。",
-    "formal": false,
-    "tierLabel": "实验",
-    "statusWarn": "文本沿用旧结果",
-    "status": "文本沿用旧结果，未独立复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "文本沿用旧版本，未独立复核",
+    "textWarn": "旧稿未复核",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e08_5_bc_id0009_id0010.wav",
     "file32": "audio_32k/e08_5_bc_id0009_id0010.wav"
@@ -707,10 +725,11 @@ const CLIPS = [
     "dur": 2.6,
     "text": "はい削除推奨データその2",
     "zh": "好，建议删除的数据 第2项。",
-    "formal": false,
-    "tierLabel": "实验",
-    "statusWarn": "文本沿用旧结果",
-    "status": "文本沿用旧结果，未独立复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "文本沿用旧版本，未独立复核",
+    "textWarn": "旧稿未复核",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e08_5_bc_id0182.wav",
     "file32": "audio_32k/e08_5_bc_id0182.wav"
@@ -723,10 +742,11 @@ const CLIPS = [
     "dur": 3.23,
     "text": "ナビゲーションソフト内のパンツ屋さんまでの道順です",
     "zh": "这是导航软件中到内裤店（パンツ屋さん）的路线。",
-    "formal": false,
-    "tierLabel": "实验",
-    "statusWarn": "文本沿用旧结果",
-    "status": "文本沿用旧结果，未独立复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "文本沿用旧版本，未独立复核",
+    "textWarn": "旧稿未复核",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/e08_5_bc_id0183.wav",
     "file32": "audio_32k/e08_5_bc_id0183.wav"
@@ -739,10 +759,11 @@ const CLIPS = [
     "dur": 4.6,
     "text": "おめでとう おめでとう お引っ越し おめでとう",
     "zh": "恭喜恭喜，乔迁之喜！",
-    "formal": false,
-    "tierLabel": "实验",
-    "statusWarn": "文本沿用旧结果",
-    "status": "文本沿用旧结果，未独立复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "文本沿用旧版本，未独立复核",
+    "textWarn": "旧稿未复核",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/rep_id0023.wav",
     "file32": "audio_32k/rep_id0023.wav"
@@ -755,10 +776,11 @@ const CLIPS = [
     "dur": 2.64,
     "text": "マスター この人怖いです",
     "zh": "主人，这个人好可怕。",
-    "formal": false,
-    "tierLabel": "实验",
-    "statusWarn": "文本沿用旧结果",
-    "status": "文本沿用旧结果，未独立复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "文本沿用旧版本，未独立复核",
+    "textWarn": "旧稿未复核",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/rep_id0024.wav",
     "file32": "audio_32k/rep_id0024.wav"
@@ -771,10 +793,11 @@ const CLIPS = [
     "dur": 4.46,
     "text": "大きく手足を振って元気よく参りましょう",
     "zh": "大幅度摆动手脚，精神饱满地出发吧。",
-    "formal": false,
-    "tierLabel": "实验",
-    "statusWarn": "文本沿用旧结果",
-    "status": "文本沿用旧结果，未独立复核 · 说话人已确认 · 去伴奏 A/B 确认",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "文本沿用旧版本，未独立复核",
+    "textWarn": "旧稿未复核",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/rep_id0192.wav",
     "file32": "audio_32k/rep_id0192.wav"
@@ -788,9 +811,10 @@ const CLIPS = [
     "text": "じゃあ、私、事務所の方にいますね。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e07_00673.21s.wav",
     "file32": "audio_32k/sumomo_e07_00673.21s.wav"
@@ -803,10 +827,11 @@ const CLIPS = [
     "dur": 1.56,
     "text": "国分寺みのる様から。",
     "zh": "",
-    "formal": false,
-    "tierLabel": "复查",
-    "statusWarn": "文本为 AI 校正 medium/low，建议抽听",
-    "status": "AI 校正（medium/low） · 人工确认可用 · 建议抽听文本",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "AI 校正 medium/low，建议抽听",
+    "textWarn": "文本待抽听",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e07_00858.36s.wav",
     "file32": "audio_32k/sumomo_e07_00858.36s.wav"
@@ -820,9 +845,10 @@ const CLIPS = [
     "text": "はい！再生します！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e07_00983.20s.wav",
     "file32": "audio_32k/sumomo_e07_00983.20s.wav"
@@ -836,9 +862,10 @@ const CLIPS = [
     "text": "まずここを直進！3メートル先を左折！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e07_01036.19s.wav",
     "file32": "audio_32k/sumomo_e07_01036.19s.wav"
@@ -851,10 +878,11 @@ const CLIPS = [
     "dur": 3.26,
     "text": "そのまま直進でーす。次の角、右でーす。",
     "zh": "",
-    "formal": false,
-    "tierLabel": "复查",
-    "statusWarn": "文本为 AI 校正 medium/low，建议抽听",
-    "status": "AI 校正（medium/low） · 人工确认可用 · 建议抽听文本",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "AI 校正 medium/low，建议抽听",
+    "textWarn": "文本待抽听",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e07_01059.40s.wav",
     "file32": "audio_32k/sumomo_e07_01059.40s.wav"
@@ -868,9 +896,10 @@ const CLIPS = [
     "text": "検索、ヒットしました。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e09_00532.31s.wav",
     "file32": "audio_32k/sumomo_e09_00532.31s.wav"
@@ -883,10 +912,11 @@ const CLIPS = [
     "dur": 2.28,
     "text": "ナビゲーション、実行します！",
     "zh": "",
-    "formal": false,
-    "tierLabel": "复查",
-    "statusWarn": "文本为 AI 校正 medium/low，建议抽听",
-    "status": "AI 校正（medium/low） · 人工确认可用 · 建议抽听文本",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "AI 校正 medium/low，建议抽听",
+    "textWarn": "文本待抽听",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e09_00604.36s.wav",
     "file32": "audio_32k/sumomo_e09_00604.36s.wav"
@@ -899,10 +929,11 @@ const CLIPS = [
     "dur": 1.2,
     "text": "しょうがねえなあ。",
     "zh": "",
-    "formal": false,
-    "tierLabel": "复查",
-    "statusWarn": "文本为 AI 校正 medium/low，建议抽听",
-    "status": "AI 校正（medium/low） · 人工确认可用 · 建议抽听文本",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "AI 校正 medium/low，建议抽听",
+    "textWarn": "文本待抽听",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e12_00518.50s.wav",
     "file32": "audio_32k/sumomo_e12_00518.50s.wav"
@@ -915,10 +946,11 @@ const CLIPS = [
     "dur": 0.7,
     "text": "お待たせします。",
     "zh": "",
-    "formal": false,
-    "tierLabel": "复查",
-    "statusWarn": "文本为 AI 校正 medium/low，建议抽听",
-    "status": "AI 校正（medium/low） · 人工确认可用 · 建议抽听文本",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "AI 校正 medium/low，建议抽听",
+    "textWarn": "文本待抽听",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e12_00569.66s.wav",
     "file32": "audio_32k/sumomo_e12_00569.66s.wav"
@@ -932,9 +964,10 @@ const CLIPS = [
     "text": "説明書はしっかり読みましょう！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e12_00752.92s.wav",
     "file32": "audio_32k/sumomo_e12_00752.92s.wav"
@@ -948,9 +981,10 @@ const CLIPS = [
     "text": "それで、いきなり一人で冒険なんて、無茶です、無謀です、おばかさんです。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e12_00767.27s.wav",
     "file32": "audio_32k/sumomo_e12_00767.27s.wav"
@@ -964,9 +998,10 @@ const CLIPS = [
     "text": "ゲーム終了。お疲れ様でした。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e12_00840.77s.wav",
     "file32": "audio_32k/sumomo_e12_00840.77s.wav"
@@ -980,9 +1015,10 @@ const CLIPS = [
     "text": "あ！後ろにもおかず発見！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e16_00109.21s.wav",
     "file32": "audio_32k/sumomo_e16_00109.21s.wav"
@@ -996,9 +1032,10 @@ const CLIPS = [
     "text": "いつもこれくらいの時間なのですね。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e16_00120.90s.wav",
     "file32": "audio_32k/sumomo_e16_00120.90s.wav"
@@ -1012,9 +1049,10 @@ const CLIPS = [
     "text": "わっ、電話でーす、電話でーす！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e16_00212.28s.wav",
     "file32": "audio_32k/sumomo_e16_00212.28s.wav"
@@ -1028,9 +1066,10 @@ const CLIPS = [
     "text": "いってみよう！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e16_00359.84s.wav",
     "file32": "audio_32k/sumomo_e16_00359.84s.wav"
@@ -1044,9 +1083,10 @@ const CLIPS = [
     "text": "踏んだり蹴ったりです！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e16_00545.63s.wav",
     "file32": "audio_32k/sumomo_e16_00545.63s.wav"
@@ -1060,9 +1100,10 @@ const CLIPS = [
     "text": "ちーさんのバイトの時間でーす！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e16_00553.08s.wav",
     "file32": "audio_32k/sumomo_e16_00553.08s.wav"
@@ -1075,10 +1116,11 @@ const CLIPS = [
     "dur": 1.22,
     "text": "何に使うんですか？",
     "zh": "",
-    "formal": false,
-    "tierLabel": "复查",
-    "statusWarn": "文本为 AI 校正 medium/low，建议抽听",
-    "status": "AI 校正（medium/low） · 人工确认可用 · 建议抽听文本",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "AI 校正 medium/low，建议抽听",
+    "textWarn": "文本待抽听",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e16_00756.64s.wav",
     "file32": "audio_32k/sumomo_e16_00756.64s.wav"
@@ -1092,9 +1134,10 @@ const CLIPS = [
     "text": "警告、警告。ガスが充満してますです。早く換気してください。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e16_00776.05s.wav",
     "file32": "audio_32k/sumomo_e16_00776.05s.wav"
@@ -1108,9 +1151,10 @@ const CLIPS = [
     "text": "これを買いに行きましょう。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e16_00826.12s.wav",
     "file32": "audio_32k/sumomo_e16_00826.12s.wav"
@@ -1124,9 +1168,10 @@ const CLIPS = [
     "text": "今日も元気におめざ体操、いってみよう！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_00133.31s.wav",
     "file32": "audio_32k/sumomo_e17_00133.31s.wav"
@@ -1140,9 +1185,10 @@ const CLIPS = [
     "text": "はい、まずは腕の運動から！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_00136.66s.wav",
     "file32": "audio_32k/sumomo_e17_00136.66s.wav"
@@ -1156,9 +1202,10 @@ const CLIPS = [
     "text": "では参りましょう。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_00251.18s.wav",
     "file32": "audio_32k/sumomo_e17_00251.18s.wav"
@@ -1172,9 +1219,10 @@ const CLIPS = [
     "text": "お邪魔しますです。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_00598.80s.wav",
     "file32": "audio_32k/sumomo_e17_00598.80s.wav"
@@ -1187,10 +1235,11 @@ const CLIPS = [
     "dur": 2.9,
     "text": "今日も元気におめざ体操を行ってみよう！",
     "zh": "",
-    "formal": false,
-    "tierLabel": "复查",
-    "statusWarn": "文本为 AI 校正 medium/low，建议抽听",
-    "status": "AI 校正（medium/low） · 人工确认可用 · 建议抽听文本",
+    "formal": true,
+    "tierLabel": "正式音频",
+    "statusWarn": "AI 校正 medium/low，建议抽听",
+    "textWarn": "文本待抽听",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_00892.48s.wav",
     "file32": "audio_32k/sumomo_e17_00892.48s.wav"
@@ -1204,9 +1253,10 @@ const CLIPS = [
     "text": "現在、パブリックモードになってますが。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_01143.30s.wav",
     "file32": "audio_32k/sumomo_e17_01143.30s.wav"
@@ -1220,9 +1270,10 @@ const CLIPS = [
     "text": "では、パスワードを入力してください。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_01154.92s.wav",
     "file32": "audio_32k/sumomo_e17_01154.92s.wav"
@@ -1236,9 +1287,10 @@ const CLIPS = [
     "text": "そのパスワードは受け付けられません。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_01163.37s.wav",
     "file32": "audio_32k/sumomo_e17_01163.37s.wav"
@@ -1252,9 +1304,10 @@ const CLIPS = [
     "text": "他人に分かりやすい情報をパスワードにすることは",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_01170.73s.wav",
     "file32": "audio_32k/sumomo_e17_01170.73s.wav"
@@ -1268,9 +1321,10 @@ const CLIPS = [
     "text": "おすすめできませんです。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_01173.98s.wav",
     "file32": "audio_32k/sumomo_e17_01173.98s.wav"
@@ -1284,9 +1338,10 @@ const CLIPS = [
     "text": "音声確認！音声確認！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_01198.46s.wav",
     "file32": "audio_32k/sumomo_e17_01198.46s.wav"
@@ -1300,9 +1355,10 @@ const CLIPS = [
     "text": "ひらがなですか？カタカナですか？",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_01200.86s.wav",
     "file32": "audio_32k/sumomo_e17_01200.86s.wav"
@@ -1316,9 +1372,10 @@ const CLIPS = [
     "text": "全て同じ文字にするのはおすすめできません！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_01204.46s.wav",
     "file32": "audio_32k/sumomo_e17_01204.46s.wav"
@@ -1332,9 +1389,10 @@ const CLIPS = [
     "text": "ひらがな、カタカナ、英数字などを混ぜて使用することをおすすめしますです！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e17_01207.96s.wav",
     "file32": "audio_32k/sumomo_e17_01207.96s.wav"
@@ -1348,9 +1406,10 @@ const CLIPS = [
     "text": "国分寺様から電話です。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e20_00183.38s.wav",
     "file32": "audio_32k/sumomo_e20_00183.38s.wav"
@@ -1364,9 +1423,10 @@ const CLIPS = [
     "text": "圧縮ファイル、解凍しまーす！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e20_00218.09s.wav",
     "file32": "audio_32k/sumomo_e20_00218.09s.wav"
@@ -1380,9 +1440,10 @@ const CLIPS = [
     "text": "一文字ずつおっしゃってください。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e20_01212.42s.wav",
     "file32": "audio_32k/sumomo_e20_01212.42s.wav"
@@ -1396,9 +1457,10 @@ const CLIPS = [
     "text": "誰か聞いてるかもしれないです。注意です。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e20_01222.90s.wav",
     "file32": "audio_32k/sumomo_e20_01222.90s.wav"
@@ -1412,9 +1474,10 @@ const CLIPS = [
     "text": "あい、スモモは16センチです。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e21_00208.20s.wav",
     "file32": "audio_32k/sumomo_e21_00208.20s.wav"
@@ -1428,9 +1491,10 @@ const CLIPS = [
     "text": "知ってます。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e21_00275.02s.wav",
     "file32": "audio_32k/sumomo_e21_00275.02s.wav"
@@ -1444,9 +1508,10 @@ const CLIPS = [
     "text": "国分寺みのる様のお家です。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e21_00281.56s.wav",
     "file32": "audio_32k/sumomo_e21_00281.56s.wav"
@@ -1460,9 +1525,10 @@ const CLIPS = [
     "text": "留守番電話に切り替わりまーす！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e22_00579.04s.wav",
     "file32": "audio_32k/sumomo_e22_00579.04s.wav"
@@ -1476,9 +1542,10 @@ const CLIPS = [
     "text": "拍手は？",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e22_00591.54s.wav",
     "file32": "audio_32k/sumomo_e22_00591.54s.wav"
@@ -1492,9 +1559,10 @@ const CLIPS = [
     "text": "拍手です！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e22_00593.40s.wav",
     "file32": "audio_32k/sumomo_e22_00593.40s.wav"
@@ -1508,9 +1576,10 @@ const CLIPS = [
     "text": "今もお仕事したです！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e22_00594.73s.wav",
     "file32": "audio_32k/sumomo_e22_00594.73s.wav"
@@ -1524,9 +1593,10 @@ const CLIPS = [
     "text": "おかえりです！",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e22_00612.90s.wav",
     "file32": "audio_32k/sumomo_e22_00612.90s.wav"
@@ -1540,9 +1610,10 @@ const CLIPS = [
     "text": "2件です。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e22_00798.66s.wav",
     "file32": "audio_32k/sumomo_e22_00798.66s.wav"
@@ -1556,9 +1627,10 @@ const CLIPS = [
     "text": "1件目、再生しますです。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e22_00826.67s.wav",
     "file32": "audio_32k/sumomo_e22_00826.67s.wav"
@@ -1572,9 +1644,10 @@ const CLIPS = [
     "text": "2件目、再生します。",
     "zh": "",
     "formal": true,
-    "tierLabel": "正式",
+    "tierLabel": "正式音频",
     "statusWarn": "",
-    "status": "AI 校正（高置信） · 人工确认可用 · 去伴奏/边界处理",
+    "textWarn": "",
+    "status": "去伴奏 · 说话人确认 · 人工试听确认",
     "timeLabel": "",
     "file16": "audio/sumomo_e22_00854.91s.wav",
     "file32": "audio_32k/sumomo_e22_00854.91s.wav"
@@ -1643,7 +1716,7 @@ function epNum(ep) {
 function filtered() {
   const q = state.q.trim().toLowerCase();
   return CLIPS.filter(c =>
-    (!HAS_TIER || state.tier === "all" || (state.tier === "formal") === c.formal) &&
+    (!HAS_TIER || state.tier === "all" || (state.tier === "textpending" ? !!c.textWarn : !c.textWarn)) &&
     (state.ep === "all" || c.ep === state.ep) &&
     (!q || (c.text + " " + (c.zh || "") + " " + c.id + " " + c.epLabel + " " + c.file16).toLowerCase().includes(q))
   );
@@ -1677,7 +1750,9 @@ function loadState() {
     if (!raw) return;
     const s = JSON.parse(raw);
     if (typeof s.q === "string") state.q = s.q;
-    if (HAS_TIER && ["all", "formal", "experimental"].includes(s.tier)) state.tier = s.tier;
+    if (HAS_TIER && ["all", "textok", "textpending", "formal", "experimental"].includes(s.tier)) {
+      state.tier = s.tier === "formal" ? "textok" : s.tier === "experimental" ? "textpending" : s.tier;
+    }
     if (s.ep && (s.ep === "all" || CLIPS.some(c => c.ep === s.ep))) state.ep = s.ep;
     if (["default", "episode", "duration"].includes(s.sort)) state.sort = s.sort;
     if (HAS_RATE && ["16", "32"].includes(s.rate)) state.rate = s.rate;
@@ -1774,7 +1849,10 @@ function makeCard(c) {
     if (!audio.paused) row.classList.add("is-playing");
   }
   const tier = HAS_TIER
-    ? `<span class="badge ${c.formal ? "formal" : "exp"}">${esc(c.tierLabel || (c.formal ? "正式" : "实验"))}</span>`
+    ? `<span class="badge formal">${esc(c.tierLabel || "正式音频")}</span>`
+    : "";
+  const textBadge = c.textWarn
+    ? `<span class="badge ${c.textWarn === "文本待抽听" ? "exp" : "legacy"}">${esc(c.textWarn)}</span>`
     : "";
   const zh = c.zh ? `<p class="zh">${esc(c.zh)}</p>` : "";
   let status = "";
@@ -1793,6 +1871,7 @@ function makeCard(c) {
         <span class="num">${String(c.n).padStart(3, "0")}</span>
         <span class="ep">${esc(c.epLabel)}</span>
         ${tier}
+        ${textBadge}
         <span class="dur">${c.dur.toFixed(2)} s</span>
         ${c.timeLabel ? `<span class="time">集内 ${esc(c.timeLabel)}</span>` : ""}
         <a class="file" href="${esc(srcFor(c))}" target="_blank" rel="noreferrer" title="${esc(relFor(c))}">${esc(relFor(c))}</a>
@@ -1874,8 +1953,8 @@ function renderPager(list) {
 function updateMeta(list) {
   countEl.textContent = list.length;
   if (HAS_TIER) {
-    const formal = list.filter(c => c.formal).length;
-    metaDetailEl.textContent = `正式 ${formal} / 实验 ${list.length - formal}` + (PAGING ? ` · 每页 ${PAGE_SIZE} 条` : " · 单页展示");
+    const pending = list.filter(c => c.textWarn).length;
+    metaDetailEl.textContent = `文本已确认 ${list.length - pending} · 文本待复核 ${pending}` + (PAGING ? ` · 每页 ${PAGE_SIZE} 条` : " · 单页展示");
   } else {
     metaDetailEl.textContent = PAGING ? `每页 ${PAGE_SIZE} 条` : "单页展示";
   }
